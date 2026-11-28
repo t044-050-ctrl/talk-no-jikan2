@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>トークの時間２（教科書教材）</title>
-  <meta property="og:title" content="トークの時間２（教科書教材）">
-    <meta property="og:description" content="【国語】話合いの学習支援アプリです。">
-    <meta property="og:type" content="website">
+  <title>トークの じかん２ - しょうがっこう こくご はなしあい</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Zen Maru Gothic & Noto Sans JP -->
@@ -171,27 +168,52 @@
       transform: scale(0.95);
     }
 
-    /* 十字型フリックポップアップ */
-    .flick-cross-cell {
-      position: fixed;
+    /* iOS風キー立体感とフリックガイド */
+    .ios-key {
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+      transition: background-color 0.08s ease, transform 0.05s ease;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .ios-key-func {
+      background-color: #adb5bd;
+      border-radius: 6px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+      transition: background-color 0.08s ease;
+      position: relative;
+      user-select: none;
+      touch-action: none;
+    }
+    .ios-key-active {
+      background-color: #007aff !important;
+      color: #ffffff !important;
+    }
+    .ios-key-active span {
+      color: #ffffff !important;
+    }
+    .flick-popup-cell {
+      position: absolute;
+      width: 54px;
+      height: 44px;
+      background-color: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: #ffffff;
-      color: #0f172a;
-      font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
-      font-weight: 900;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.22);
-      border: 1px solid #cbd5e1;
-      z-index: 9998;
+      font-size: 20px;
+      font-weight: 500;
+      color: #111827;
+      z-index: 60;
       pointer-events: none;
-      transition: background-color 0.05s ease, color 0.05s ease;
     }
-    .flick-cross-cell.active {
-      background-color: #007AFF;
+    .flick-popup-cell.selected {
+      background-color: #007aff;
       color: #ffffff;
-      border-color: #007AFF;
-      z-index: 9999;
+      transform: scale(1.06);
     }
 
     @keyframes popIn {
@@ -716,34 +738,37 @@
               </div>
             </div>
 
-            <!-- スマホ風12キー「かなパネル」（初期設定：右端 order-2、初期表示：閉じた状態/開閉ボタン対応） -->
-            <div id="kana-panel-box" class="hidden w-[34%] max-w-[330px] min-w-[240px] flex-shrink-0 bg-slate-100 rounded-2xl border-2 border-slate-300 p-2 flex flex-col justify-between shadow-md order-2">
-              <!-- パネル上部：左右位置切り替え ＆ 入力先表示 -->
-              <div class="flex items-center justify-between gap-1 mb-1">
-                <div class="inline-flex rounded-lg bg-white p-0.5 border border-slate-300">
-                  <button onclick="setKanaPanelSide('left')" id="kana-side-left" class="px-2 py-0.5 rounded-md font-bold text-[11px] text-slate-600 cursor-pointer">
-                    ◀ ひだり
-                  </button>
-                  <button onclick="setKanaPanelSide('right')" id="kana-side-right" class="px-2 py-0.5 rounded-md font-bold text-[11px] bg-emerald-600 text-white cursor-pointer">
-                    みぎ ▶
-                  </button>
+            <!-- スマホ風12キー「かなパネル」（5列×4行の同一配列・デザイン） -->
+            <div id="kana-panel-box" class="hidden flex-shrink-0 flex flex-col justify-end order-2" style="width: 316px;">
+              <div class="w-full rounded-2xl shadow-lg border border-slate-300/80 overflow-visible flex flex-col" style="background-color: #d1d5db;">
+                <!-- パネル上部：左右位置切り替え ＆ モード・入力先表示 -->
+                <div class="h-8 bg-slate-300/90 rounded-t-2xl px-2.5 flex items-center justify-between gap-1">
+                  <div class="inline-flex rounded-lg bg-white/90 p-0.5 border border-slate-300">
+                    <button onclick="setKanaPanelSide('left')" id="kana-side-left" class="px-1.5 py-0.5 rounded-md font-bold text-[10px] text-slate-600 cursor-pointer">
+                      ◀ ひだり
+                    </button>
+                    <button onclick="setKanaPanelSide('right')" id="kana-side-right" class="px-1.5 py-0.5 rounded-md font-bold text-[10px] bg-emerald-600 text-white cursor-pointer">
+                      みぎ ▶
+                    </button>
+                  </div>
+                  <span id="ios-mode-indicator" class="text-[11px] font-bold text-slate-700">ひらがな</span>
+                  <span id="kana-target-indicator" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 truncate">
+                    さくぶんに 入力中
+                  </span>
                 </div>
-                <span id="kana-target-indicator" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 truncate">
-                  さくぶんに 入力中
-                </span>
-              </div>
 
-              <!-- 学年別 漢字変換バー -->
-              <div class="bg-white rounded-xl border border-slate-300 px-2 py-1 mb-1.5 min-h-[34px] flex items-center gap-1 overflow-x-auto custom-scroll">
-                <span id="kanji-bar-label" class="text-[10px] font-bold text-slate-400 flex-shrink-0">へんかん：</span>
-                <div id="kanji-candidates-list" class="flex items-center gap-1">
-                  <span class="text-[11px] text-slate-400">ひらがなを うつと 出ます</span>
+                <!-- 学年別 漢字変換バー -->
+                <div class="bg-white border-b border-slate-300 px-2 py-1 min-h-[32px] flex items-center gap-1 overflow-x-auto custom-scroll">
+                  <span id="kanji-bar-label" class="text-[10px] font-bold text-slate-400 flex-shrink-0">へんかん：</span>
+                  <div id="kanji-candidates-list" class="flex items-center gap-1">
+                    <span class="text-[11px] text-slate-400">ひらがなを うつと 出ます</span>
+                  </div>
                 </div>
-              </div>
 
-              <!-- 12キー かなグリッド（トグル＆フリック両対応） -->
-              <div id="kana-keypad-grid" class="grid grid-cols-5 grid-rows-4 gap-1 flex-grow relative">
-                <!-- JSで5列×4行キー生成 -->
+                <!-- 5列×4行 テンキーグリッド（高さ220px・幅316px） -->
+                <div id="kana-keypad-grid" class="p-1.5 grid grid-cols-5 grid-rows-4 gap-1.5 relative" style="height: 220px;">
+                  <!-- JSで動的生成 -->
+                </div>
               </div>
             </div>
           </div>
@@ -1028,14 +1053,8 @@
       </div>
     </div>
 
-    <!-- 十字型フリック方向ガイドポップアップ（押したキーを基準に上下左右へ展開） -->
-    <div id="flick-popup" class="hidden fixed inset-0 z-[9999] pointer-events-none">
-      <div id="flick-center" class="flick-cross-cell"></div>
-      <div id="flick-left" class="flick-cross-cell rounded-l-xl"></div>
-      <div id="flick-up" class="flick-cross-cell rounded-t-xl"></div>
-      <div id="flick-right" class="flick-cross-cell rounded-r-xl"></div>
-      <div id="flick-down" class="flick-cross-cell rounded-b-xl"></div>
-    </div>
+    <!-- フリック方向ガイドポップアップ（キーグリッド内セル方式へ移行） -->
+    <div id="flick-popup" class="hidden"></div>
 
   </div>
 
@@ -2276,21 +2295,53 @@
     ];
 
     // =========================================================================
-    // 4. 12キーかなパネルデータ（トグル＆フリック両対応）
+    // 4. 12キーかなパネルデータ（トグル＆フリック両対応・同一配列）
     // =========================================================================
     const KANA_KEYS = [
-      { id: 'a',  chars: ['あ', 'い', 'う', 'え', 'お'], label: 'あ', sub: '' },
-      { id: 'ka', chars: ['か', 'き', 'く', 'け', 'こ'], label: 'か', sub: '' },
-      { id: 'sa', chars: ['さ', 'し', 'す', 'せ', 'そ'], label: 'さ', sub: '' },
-      { id: 'ta', chars: ['た', 'ち', 'つ', 'て', 'と'], label: 'た', sub: '' },
-      { id: 'na', chars: ['な', 'に', 'ぬ', 'ね', 'の'], label: 'な', sub: '' },
-      { id: 'ha', chars: ['は', 'ひ', 'ふ', 'へ', 'ほ'], label: 'は', sub: '' },
-      { id: 'ma', chars: ['ま', 'み', 'む', 'め', 'も'], label: 'ま', sub: '' },
-      { id: 'ya', chars: ['や', '（', 'ゆ', '）', 'よ'], label: 'や', sub: '' },
-      { id: 'ra', chars: ['ら', 'り', 'る', 'れ', 'ろ'], label: 'ら', sub: '' },
-      { id: 'mod', type: 'mod', label: '゛゜小', sub: '' },
-      { id: 'wa', chars: ['わ', 'を', 'ん', 'ー', '　'], label: 'わ', sub: '' },
-      { id: 'punc', chars: ['、', '。', '？', '！', '「'], label: '、。?!', sub: '' }
+      { id: 'a',    chars: ['あ', 'い', 'う', 'え', 'お'], label: 'あ', sub: 'いうえお' },
+      { id: 'ka',   chars: ['か', 'き', 'く', 'け', 'こ'], label: 'か', sub: 'きくけこ' },
+      { id: 'sa',   chars: ['さ', 'し', 'す', 'せ', 'そ'], label: 'さ', sub: 'しすせそ' },
+      { id: 'ta',   chars: ['た', 'ち', 'つ', 'て', 'と'], label: 'た', sub: 'ちつてと' },
+      { id: 'na',   chars: ['な', 'に', 'ぬ', 'ね', 'の'], label: 'な', sub: 'にぬねの' },
+      { id: 'ha',   chars: ['は', 'ひ', 'ふ', 'へ', 'ほ'], label: 'は', sub: 'ひふへほ' },
+      { id: 'ma',   chars: ['ま', 'み', 'む', 'め', 'も'], label: 'ま', sub: 'みむめも' },
+      { id: 'ya',   chars: ['や', '（', 'ゆ', '）', 'よ'], label: 'や', sub: '（ゆ）よ' },
+      { id: 'ra',   chars: ['ら', 'り', 'る', 'れ', 'ろ'], label: 'ら', sub: 'りるれろ' },
+      { id: 'mod',  type: 'mod', label: '゛゜小', sub: '' },
+      { id: 'wa',   chars: ['わ', 'を', 'ん', 'ー', ''],   label: 'わ', sub: 'をんー' },
+      { id: 'punc', chars: ['、', '。', '？', '！', '・'], label: '、。?!', sub: '' }
+    ];
+
+    // 英字モード（ABC）用キー配列
+    const ABC_KEYS = [
+      { id: 'a1',   chars: ['.', '@', '-', '_', '/'],      label: '.',   sub: '@-_/' },
+      { id: 'a2',   chars: ['a', 'b', 'c', 'A', 'B'],      label: 'ABC', sub: '' },
+      { id: 'a3',   chars: ['d', 'e', 'f', 'D', 'E'],      label: 'DEF', sub: '' },
+      { id: 'a4',   chars: ['g', 'h', 'i', 'G', 'H'],      label: 'GHI', sub: '' },
+      { id: 'a5',   chars: ['j', 'k', 'l', 'J', 'K'],      label: 'JKL', sub: '' },
+      { id: 'a6',   chars: ['m', 'n', 'o', 'M', 'N'],      label: 'MNO', sub: '' },
+      { id: 'a7',   chars: ['p', 'q', 'r', 's', 'P'],      label: 'PQRS', sub: '' },
+      { id: 'a8',   chars: ['t', 'u', 'v', 'T', 'U'],      label: 'TUV', sub: '' },
+      { id: 'a9',   chars: ['w', 'x', 'y', 'z', 'W'],      label: 'WXYZ', sub: '' },
+      { id: 'mod',  type: 'case', label: 'a/A', sub: '' },
+      { id: 'a0',   chars: ["'", '"', ':', ';', ''],       label: '\'"', sub: ':;' },
+      { id: 'punc', chars: ['.', ',', '?', '!', ''],       label: '.,?!', sub: '' }
+    ];
+
+    // 数字モード（123）用キー配列
+    const NUM_KEYS = [
+      { id: 'n1',   chars: ['1', '☆', '♪', '→', ''], label: '1', sub: '☆♪→' },
+      { id: 'n2',   chars: ['2', '¥', '$', '€', ''], label: '2', sub: '¥$€' },
+      { id: 'n3',   chars: ['3', '%', '°', '#', ''], label: '3', sub: '%°#' },
+      { id: 'n4',   chars: ['4', '○', '△', '□', ''], label: '4', sub: '○△□' },
+      { id: 'n5',   chars: ['5', '+', '×', '÷', ''], label: '5', sub: '+×÷' },
+      { id: 'n6',   chars: ['6', '<', '=', '>', ''], label: '6', sub: '<=>' },
+      { id: 'n7',   chars: ['7', '「', '」', ':', ''], label: '7', sub: '「」:' },
+      { id: 'n8',   chars: ['8', '〒', '々', '〆', ''], label: '8', sub: '〒々〆' },
+      { id: 'n9',   chars: ['9', '^', '|', '\\', ''], label: '9', sub: '^|\\' },
+      { id: 'mod',  chars: ['(', ')', '[', ']', ''], label: '()', sub: '[]' },
+      { id: 'n0',   chars: ['0', '〜', '…', '・', ''], label: '0', sub: '〜…・' },
+      { id: 'punc', chars: ['.', ',', '-', '/', ''], label: '.,-/', sub: '' }
     ];
 
     // 濁点・半濁点・小文字サイクルマップ
@@ -2320,6 +2371,7 @@
       inputTarget: "essay",   // 'essay' | 'name'
       kanaPanelOpen: false,
       kanaPanelSide: "right", // 初期設定：右端 ('right' | 'left')
+      keypadMode: "kana",     // 'kana' | 'abc' | '123'
       lastToggleKey: null,
       lastToggleTime: 0,
       lastToggleIndex: 0,
@@ -3137,16 +3189,20 @@
           s6Slot.classList.remove('hidden');
           panelBox.classList.remove('hidden');
           if (state.kanaPanelSide === 'left') {
-            // 左表示：めあてのチェックの上に重ねて表示
-            s6Slot.className = "absolute left-0 top-0 bottom-0 w-[49%] z-20 flex";
-            panelBox.className = "w-full h-full bg-slate-100/95 backdrop-blur-xs rounded-2xl border-2 border-slate-300 p-2 flex flex-col justify-between shadow-xl";
+            // 左表示：めあてのチェックの上に重ねて下詰め表示
+            s6Slot.className = "absolute left-0 top-0 bottom-0 z-20 flex flex-col justify-end";
+            s6Slot.style.width = "316px";
+            panelBox.className = "w-full flex flex-col justify-end";
+            panelBox.style.width = "316px";
             if (s6Grid) s6Grid.className = "grid grid-cols-12 gap-[2%] flex-grow min-w-0 min-h-0 transition-all";
             if (s6CriteriaCard) s6CriteriaCard.className = "col-span-6 bg-slate-50 rounded-2xl p-[2.5%] border border-slate-200 flex flex-col justify-between min-w-0";
             if (s6WriteCard) s6WriteCard.className = "col-span-6 bg-slate-50 rounded-2xl p-[2.5%] border border-slate-200 flex flex-col justify-between min-w-0";
           } else {
             // 右表示：めあてのチェックを縮めて横に並べる
-            s6Slot.className = "w-[32%] max-w-[310px] min-w-[230px] flex-shrink-0 flex h-full";
-            panelBox.className = "w-full h-full bg-slate-100 rounded-2xl border-2 border-slate-300 p-2 flex flex-col justify-between shadow-md";
+            s6Slot.className = "flex-shrink-0 flex flex-col justify-end h-full";
+            s6Slot.style.width = "316px";
+            panelBox.className = "w-full flex flex-col justify-end";
+            panelBox.style.width = "316px";
             if (s6Grid) s6Grid.className = "grid grid-cols-12 gap-[1.5%] flex-grow min-w-0 min-h-0 transition-all";
             if (s6CriteriaCard) s6CriteriaCard.className = "col-span-5 bg-slate-50 rounded-2xl p-[2%] border border-slate-200 flex flex-col justify-between min-w-0";
             if (s6WriteCard) s6WriteCard.className = "col-span-7 bg-slate-50 rounded-2xl p-[2%] border border-slate-200 flex flex-col justify-between min-w-0";
@@ -3165,10 +3221,11 @@
           s3Body.appendChild(panelBox);
         }
         const orderClass = state.kanaPanelSide === 'left' ? 'order-1' : 'order-2';
+        panelBox.style.width = "316px";
         if (state.kanaPanelOpen) {
-          panelBox.className = `w-[34%] max-w-[330px] min-w-[240px] flex-shrink-0 bg-slate-100 rounded-2xl border-2 border-slate-300 p-2 flex flex-col justify-between shadow-md ${orderClass}`;
+          panelBox.className = `flex-shrink-0 flex flex-col justify-end ${orderClass}`;
         } else {
-          panelBox.className = `hidden w-[34%] max-w-[330px] min-w-[240px] flex-shrink-0 bg-slate-100 rounded-2xl border-2 border-slate-300 p-2 flex flex-col justify-between shadow-md ${orderClass}`;
+          panelBox.className = `hidden flex-shrink-0 flex flex-col justify-end ${orderClass}`;
         }
       }
     }
@@ -3183,75 +3240,110 @@
         paperWrap.classList.remove('order-1');
         paperWrap.classList.add('order-2');
 
-        btnLeft.className = "px-2 py-0.5 rounded-md font-bold text-[11px] bg-emerald-600 text-white cursor-pointer";
-        btnRight.className = "px-2 py-0.5 rounded-md font-bold text-[11px] text-slate-600 cursor-pointer";
+        btnLeft.className = "px-1.5 py-0.5 rounded-md font-bold text-[10px] bg-emerald-600 text-white cursor-pointer";
+        btnRight.className = "px-1.5 py-0.5 rounded-md font-bold text-[10px] text-slate-600 cursor-pointer";
       } else {
         paperWrap.classList.remove('order-2');
         paperWrap.classList.add('order-1');
 
-        btnRight.className = "px-2 py-0.5 rounded-md font-bold text-[11px] bg-emerald-600 text-white cursor-pointer";
-        btnLeft.className = "px-2 py-0.5 rounded-md font-bold text-[11px] text-slate-600 cursor-pointer";
+        btnRight.className = "px-1.5 py-0.5 rounded-md font-bold text-[10px] bg-emerald-600 text-white cursor-pointer";
+        btnLeft.className = "px-1.5 py-0.5 rounded-md font-bold text-[10px] text-slate-600 cursor-pointer";
       }
       updateKanaPanelPlacement();
+    }
+
+    function getActiveKeypadList() {
+      if (state.keypadMode === 'abc') return ABC_KEYS;
+      if (state.keypadMode === '123') return NUM_KEYS;
+      return KANA_KEYS;
+    }
+
+    function setKeypadMode(mode) {
+      state.lastToggleKey = null;
+      state.keypadMode = mode;
+      const ind = document.getElementById('ios-mode-indicator');
+      if (ind) {
+        ind.textContent = mode === 'kana' ? 'ひらがな' : (mode === 'abc' ? 'えいじ' : 'すうじ');
+      }
+      initKanaKeypad();
     }
 
     function initKanaKeypad() {
       const grid = document.getElementById('kana-keypad-grid');
       if (!grid) return;
 
+      const keyList = getActiveKeypadList();
+
       const renderKanaBtn = (keyIdx) => {
-        const keyObj = KANA_KEYS[keyIdx];
-        const isMod = keyObj.type === 'mod';
-        const bgClass = isMod
-          ? "bg-amber-50 hover:bg-amber-100 border-slate-300 text-slate-900"
-          : "bg-white hover:bg-slate-50 border-slate-300 text-slate-900";
-        const labelSize = isMod ? "text-[clamp(11px,1.05vw,14px)]" : "text-[clamp(15px,1.5vw,20px)]";
+        const keyObj = keyList[keyIdx];
+        const isMod = keyObj.type === 'mod' || keyObj.type === 'case';
+        const labelSize = isMod ? "text-[13px] font-medium text-slate-900" : "text-[17px] font-normal text-slate-900";
+        const subHtml = keyObj.sub
+          ? `<span class="text-[8px] leading-none text-slate-500 font-medium mt-0.5 tracking-tighter">${keyObj.sub}</span>`
+          : '';
         return `
           <button type="button" data-key-idx="${keyIdx}"
-            class="kana-key rounded-xl border-b-2 ${bgClass} flex items-center justify-center py-1 px-0.5 shadow-2xs cursor-pointer">
-            <span class="font-maru font-black ${labelSize} leading-none">${keyObj.label}</span>
+            class="ios-key flex flex-col items-center justify-center cursor-pointer px-0.5 overflow-hidden">
+            <span class="${labelSize} leading-none">${keyObj.label}</span>
+            ${subHtml}
           </button>
         `;
       };
 
-      // 5列×4行配置
+      const isAbc = state.keypadMode === 'abc';
+      const is123 = state.keypadMode === '123';
+      const eijiLabel = isAbc ? 'かな' : 'えいじ';
+      const eijiNextMode = isAbc ? 'kana' : 'abc';
+      const suujiLabel = is123 ? 'かな' : 'すうじ';
+      const suujiNextMode = is123 ? 'kana' : '123';
+
+      // 5列×4行 テンキー配列（添付画像と同一構成・デザイン）
       const html = `
         <!-- 1行目 -->
-        <button type="button" onclick="confirmToggleCommit()" title="つぎへ" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-slate-300 border-slate-300 text-slate-600 font-maru font-black text-[clamp(13px,1.3vw,17px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          →
+        <button type="button" onclick="reverseToggleChar()" title="もどす" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"/>
+          </svg>
         </button>
         ${renderKanaBtn(0)}
         ${renderKanaBtn(1)}
         ${renderKanaBtn(2)}
-        <button type="button" onclick="deleteBackwardAtCursor()" title="1じけす" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-rose-100 border-slate-300 text-slate-800 font-maru font-black text-[clamp(13px,1.3vw,17px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          ⌫
+        <button type="button" onclick="deleteBackwardAtCursor()" title="1文字削除" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z"/>
+          </svg>
         </button>
 
         <!-- 2行目 -->
-        <button type="button" onclick="reverseToggleChar()" title="ぎゃくもどり" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-slate-300 border-slate-300 text-slate-600 font-maru font-black text-[clamp(13px,1.3vw,17px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          ↺
+        <button type="button" onclick="insertTextAtCursor('😊')" title="かおもじ" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" d="M8.5 14c.9 1.2 2 1.8 3.5 1.8s2.6-.6 3.5-1.8"/>
+            <circle cx="9" cy="10" r="1" fill="currentColor"/>
+            <circle cx="15" cy="10" r="1" fill="currentColor"/>
+          </svg>
         </button>
         ${renderKanaBtn(3)}
         ${renderKanaBtn(4)}
         ${renderKanaBtn(5)}
-        <button type="button" onclick="insertSpaceAtCursor()" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-slate-300 border-slate-300 text-slate-800 font-maru font-bold text-[clamp(11px,1.05vw,14px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          空白
+        <button type="button" onclick="insertSpaceAtCursor()" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <span class="text-[12px] font-medium">空白</span>
         </button>
 
         <!-- 3行目 -->
-        <button type="button" onclick="insertTextAtCursor('・')" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-slate-300 border-slate-300 text-slate-800 font-maru font-black text-[clamp(11px,1.05vw,14px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          ABC
+        <button type="button" onclick="setKeypadMode('${eijiNextMode}')" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${isAbc ? 'ring-2 ring-sky-500 bg-white' : ''}">
+          <span class="text-[12px] font-medium">${eijiLabel}</span>
         </button>
         ${renderKanaBtn(6)}
         ${renderKanaBtn(7)}
         ${renderKanaBtn(8)}
-        <button type="button" onclick="insertNewlineAtCursor()" title="かいぎょう" class="row-span-2 kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-sky-100 border-slate-300 text-slate-800 font-maru font-black text-[clamp(15px,1.5vw,20px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          ↵
+        <button type="button" onclick="insertNewlineAtCursor()" title="改行" class="row-span-2 ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <span class="text-[12px] font-medium">改行</span>
         </button>
 
         <!-- 4行目 -->
-        <button type="button" onclick="insertTextAtCursor('♪')" class="kana-key rounded-xl border-b-2 bg-slate-200/80 hover:bg-slate-300 border-slate-300 text-slate-800 font-maru font-black text-[clamp(14px,1.4vw,18px)] flex items-center justify-center shadow-2xs cursor-pointer">
-          ☺
+        <button type="button" onclick="setKeypadMode('${suujiNextMode}')" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${is123 ? 'ring-2 ring-sky-500 bg-white' : ''}">
+          <span class="text-[12px] font-medium">${suujiLabel}</span>
         </button>
         ${renderKanaBtn(9)}
         ${renderKanaBtn(10)}
@@ -3260,10 +3352,10 @@
 
       grid.innerHTML = html;
 
-      // ポインターイベントでトグル＆フリック両方を処理
+      // ポインター・タッチ・マウスでトグル＆フリック両方を処理
       grid.querySelectorAll('[data-key-idx]').forEach(btn => {
         const keyIdx = Number(btn.getAttribute('data-key-idx'));
-        const keyObj = KANA_KEYS[keyIdx];
+        const keyObj = keyList[keyIdx];
         attachFlickAndToggleEvents(btn, keyObj);
       });
     }
@@ -3275,11 +3367,57 @@
 
     function reverseToggleChar() {
       if (!state.lastToggleKey) return;
-      const keyObj = KANA_KEYS.find(k => k.id === state.lastToggleKey);
+      const keyObj = getActiveKeypadList().find(k => k.id === state.lastToggleKey);
       if (!keyObj || !keyObj.chars) return;
-      state.lastToggleIndex = (state.lastToggleIndex - 1 + keyObj.chars.length) % keyObj.chars.length;
+      const validChars = keyObj.chars.filter(c => c !== '');
+      if (validChars.length === 0) return;
+      state.lastToggleIndex = (state.lastToggleIndex - 1 + validChars.length) % validChars.length;
       state.lastToggleTime = Date.now();
-      replacePrevChar(keyObj.chars[state.lastToggleIndex]);
+      replacePrevChar(validChars[state.lastToggleIndex]);
+    }
+
+    let activePopupCells = [];
+
+    function removeFlickPopups() {
+      activePopupCells.forEach(el => {
+        if (el && el.parentNode) el.parentNode.removeChild(el);
+      });
+      activePopupCells = [];
+    }
+
+    function showFlickPopupsInGrid(btn, chars, activeDir) {
+      removeFlickPopups();
+      const grid = document.getElementById('kana-keypad-grid');
+      if (!grid || !chars) return;
+
+      const gridRect = grid.getBoundingClientRect();
+      const btnRect = btn.getBoundingClientRect();
+      const relLeft = btnRect.left - gridRect.left;
+      const relTop = btnRect.top - gridRect.top;
+      const w = btnRect.width;
+      const h = btnRect.height;
+
+      const positions = [
+        { idx: 0, dx: 0, dy: 0 },     // 中央
+        { idx: 1, dx: -w - 2, dy: 0 },// 左
+        { idx: 2, dx: 0, dy: -h - 2 },// 上
+        { idx: 3, dx: w + 2, dy: 0 }, // 右
+        { idx: 4, dx: 0, dy: h + 2 }  // 下
+      ];
+
+      positions.forEach(pos => {
+        const ch = chars[pos.idx];
+        if (!ch) return;
+        const cell = document.createElement('div');
+        cell.className = 'flick-popup-cell' + (activeDir === pos.idx ? ' selected' : '');
+        cell.style.width = `${w}px`;
+        cell.style.height = `${h}px`;
+        cell.style.left = `${relLeft + pos.dx}px`;
+        cell.style.top = `${relTop + pos.dy}px`;
+        cell.textContent = ch;
+        grid.appendChild(cell);
+        activePopupCells.push(cell);
+      });
     }
 
     function attachFlickAndToggleEvents(btn, keyObj) {
@@ -3288,36 +3426,39 @@
       let isPressing = false;
       let currentDir = 0; // 0:中央, 1:左, 2:上, 3:右, 4:下
 
-      const popup = document.getElementById('flick-popup');
-
       const updateDirection = (clientX, clientY) => {
         if (!isPressing || keyObj.type) return;
         const dx = clientX - startX;
         const dy = clientY - startY;
         const dist = Math.hypot(dx, dy);
 
-        if (dist < 14) {
+        if (dist < 18) {
           currentDir = 0;
         } else if (Math.abs(dx) > Math.abs(dy)) {
           currentDir = dx < 0 ? 1 : 3; // 左:1, 右:3
         } else {
           currentDir = dy < 0 ? 2 : 4; // 上:2, 下:4
         }
-        showFlickPopup(btn, keyObj.chars, currentDir);
+        showFlickPopupsInGrid(btn, keyObj.chars, currentDir);
       };
 
       const finishPress = () => {
         if (!isPressing) return;
         isPressing = false;
+        btn.classList.remove('ios-key-active');
         window.removeEventListener('pointermove', onWindowPointerMove);
         window.removeEventListener('pointerup', onWindowPointerUp);
         window.removeEventListener('pointercancel', onWindowPointerCancel);
         window.removeEventListener('mousemove', onWindowMouseMove);
         window.removeEventListener('mouseup', onWindowMouseUp);
-        popup.classList.add('hidden');
+        removeFlickPopups();
 
         if (keyObj.type === 'mod') {
           applyModifierToPrevChar();
+          return;
+        }
+        if (keyObj.type === 'case') {
+          togglePrevAsciiCase();
           return;
         }
 
@@ -3328,14 +3469,16 @@
           if (chosen) insertTextAtCursor(chosen);
         } else {
           // トグル入力（同じキーの連続タップ判定）
+          const validChars = keyObj.chars.filter(c => c !== '');
+          if (validChars.length === 0) return;
           const now = Date.now();
           if (state.lastToggleKey === keyObj.id && (now - state.lastToggleTime) < 1100) {
-            state.lastToggleIndex = (state.lastToggleIndex + 1) % keyObj.chars.length;
-            replacePrevChar(keyObj.chars[state.lastToggleIndex]);
+            state.lastToggleIndex = (state.lastToggleIndex + 1) % validChars.length;
+            replacePrevChar(validChars[state.lastToggleIndex]);
           } else {
             state.lastToggleKey = keyObj.id;
             state.lastToggleIndex = 0;
-            insertTextAtCursor(keyObj.chars[0]);
+            insertTextAtCursor(validChars[0]);
           }
           state.lastToggleTime = now;
         }
@@ -3345,10 +3488,11 @@
       const onWindowPointerUp = () => finishPress();
       const onWindowPointerCancel = () => {
         isPressing = false;
+        btn.classList.remove('ios-key-active');
         window.removeEventListener('pointermove', onWindowPointerMove);
         window.removeEventListener('pointerup', onWindowPointerUp);
         window.removeEventListener('pointercancel', onWindowPointerCancel);
-        popup.classList.add('hidden');
+        removeFlickPopups();
       };
 
       const onWindowMouseMove = (e) => updateDirection(e.clientX, e.clientY);
@@ -3360,9 +3504,10 @@
         startX = clientX;
         startY = clientY;
         currentDir = 0;
+        btn.classList.add('ios-key-active');
 
         if (!keyObj.type && keyObj.chars) {
-          showFlickPopup(btn, keyObj.chars, 0);
+          showFlickPopupsInGrid(btn, keyObj.chars, 0);
         }
       };
 
@@ -3399,44 +3544,25 @@
       });
     }
 
-    function showFlickPopup(btn, chars, activeDir) {
-      const popup = document.getElementById('flick-popup');
-      const rect = btn.getBoundingClientRect();
-
-      const w = rect.width;
-      const h = rect.height;
-      const fontSize = Math.max(16, Math.min(24, Math.round(h * 0.52)));
-
-      const cellSpecs = [
-        { id: 'flick-center', char: chars[0] || "", x: rect.left,     y: rect.top,     show: true },
-        { id: 'flick-left',   char: chars[1] || "", x: rect.left - w, y: rect.top,     show: Boolean(chars[1]) },
-        { id: 'flick-up',     char: chars[2] || "", x: rect.left,     y: rect.top - h, show: Boolean(chars[2]) },
-        { id: 'flick-right',  char: chars[3] || "", x: rect.left + w, y: rect.top,     show: Boolean(chars[3]) },
-        { id: 'flick-down',   char: chars[4] || "", x: rect.left,     y: rect.top + h, show: Boolean(chars[4]) }
-      ];
-
-      cellSpecs.forEach((spec, idx) => {
-        const el = document.getElementById(spec.id);
-        if (!spec.show) {
-          el.style.display = 'none';
-          return;
-        }
-        el.style.display = 'flex';
-        el.textContent = spec.char;
-        el.style.left = `${spec.x}px`;
-        el.style.top = `${spec.y}px`;
-        el.style.width = `${w}px`;
-        el.style.height = `${h}px`;
-        el.style.fontSize = `${fontSize}px`;
-
-        if (idx === activeDir) {
-          el.classList.add('active');
-        } else {
-          el.classList.remove('active');
-        }
-      });
-
-      popup.classList.remove('hidden');
+    function togglePrevAsciiCase() {
+      state.lastToggleKey = null;
+      let prev = '';
+      if (state.inputTarget === 'name') {
+        const el = document.getElementById('student-name-input');
+        const pos = el.selectionStart ?? el.value.length;
+        if (pos === 0) return;
+        prev = el.value[pos - 1];
+      } else if (state.inputTarget === 'reflection') {
+        const el = document.getElementById('reflection-textarea');
+        const pos = el.selectionStart ?? el.value.length;
+        if (pos === 0) return;
+        prev = el.value[pos - 1];
+      } else {
+        if (state.cursorIndex === 0) return;
+        prev = state.essayText[state.cursorIndex - 1];
+      }
+      if (prev >= 'a' && prev <= 'z') replacePrevChar(prev.toUpperCase());
+      else if (prev >= 'A' && prev <= 'Z') replacePrevChar(prev.toLowerCase());
     }
 
     function confirmToggleCommit() {
