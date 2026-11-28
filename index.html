@@ -3,10 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>トークの時間２（教科書教材）</title>
-  <meta property="og:title" content="トークの時間２（教科書教材）">
-    <meta property="og:description" content="【国語】話合いの学習支援アプリです。">
-    <meta property="og:type" content="website">
+  <title>トークの じかん２ - しょうがっこう こくご はなしあい</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Zen Maru Gothic & Noto Sans JP -->
@@ -174,17 +171,17 @@
     /* iOS風キー立体感とフリックガイド */
     .ios-key {
       background-color: #ffffff;
-      border-radius: 6px;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+      border-radius: 8px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
       transition: background-color 0.08s ease, transform 0.05s ease;
       position: relative;
       user-select: none;
       touch-action: none;
     }
     .ios-key-func {
-      background-color: #adb5bd;
-      border-radius: 6px;
-      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.32);
+      background-color: #d1d5db;
+      border-radius: 8px;
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
       transition: background-color 0.08s ease;
       position: relative;
       user-select: none;
@@ -202,7 +199,7 @@
       width: 54px;
       height: 44px;
       background-color: #ffffff;
-      border-radius: 6px;
+      border-radius: 8px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
       display: flex;
       align-items: center;
@@ -487,11 +484,6 @@
             トークテーマを えらぼう！（10こ）
           </h2>
         </div>
-
-        <button onclick="pickRandomTheme()" class="px-4 py-1.5 rounded-xl text-white font-bold text-[clamp(11px,1.15vw,15px)] shadow-xs hover:opacity-90 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5" style="background-color: var(--grade-accent);">
-          <span>🎲</span>
-          <span id="random-btn-label">ランダムで えらぶ</span>
-        </button>
       </header>
 
       <!-- 10個のトークテーマグリッド（2列×5行） -->
@@ -743,7 +735,7 @@
 
             <!-- スマホ風12キー「かなパネル」（5列×4行の同一配列・デザイン） -->
             <div id="kana-panel-box" class="hidden flex-shrink-0 flex flex-col justify-end order-2" style="width: 316px;">
-              <div class="w-full rounded-2xl shadow-lg border border-slate-300/80 overflow-visible flex flex-col" style="background-color: #d1d5db;">
+              <div class="w-full rounded-2xl shadow-lg border border-slate-300/80 overflow-visible flex flex-col" style="background-color: #e5e7eb;">
                 <!-- パネル上部：左右位置切り替え ＆ モード・入力先表示 -->
                 <div class="h-8 bg-slate-300/90 rounded-t-2xl px-2.5 flex items-center justify-between gap-1">
                   <div class="inline-flex rounded-lg bg-white/90 p-0.5 border border-slate-300">
@@ -988,14 +980,6 @@
                   onfocus="setInputTarget('reflection')"
                   oninput="handleReflectionInput()"
                   class="w-full flex-grow rounded-xl border-2 border-slate-300 focus:border-sky-500 focus:outline-none p-3 text-[clamp(12px,1.2vw,16px)] leading-relaxed resize-none bg-white"></textarea>
-                
-                <div class="mt-2 flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200 gap-1">
-                  <span class="text-[clamp(10px,1vw,13px)] font-bold text-slate-700 truncate" id="s6-change-label">かんがえは どうなった？</span>
-                  <div class="flex gap-1 flex-shrink-0">
-                    <button onclick="setThoughtChange('deep')" id="tc-btn-1" class="tc-btn px-2 py-1 rounded-lg text-[clamp(10px,0.9vw,12px)] font-bold border border-slate-300 bg-slate-50 cursor-pointer">かんがえが ふかまった</button>
-                    <button onclick="setThoughtChange('changed')" id="tc-btn-2" class="tc-btn px-2 py-1 rounded-lg text-[clamp(10px,0.9vw,12px)] font-bold border border-slate-300 bg-slate-50 cursor-pointer">かんがえが かわった</button>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -2079,223 +2063,1180 @@
 
     // =========================================================================
     // 3. 学年別漢字変換辞書（1年〜6年の配当漢字＋音訓・送り仮名・熟語・カタカナ）
-    //    g: その漢字（または熟語）の最高配当学年（1〜6）
+    //    小学校学習指導要領「学年別漢字配当表」（全1,026字）で厳密に学年判定
     // =========================================================================
-    const KANJI_DICT = [
+    const GRADE_KANJI_LIST = {
+      1: "一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六",
+      2: "引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話",
+      3: "悪安暗医委意育員院飲運泳駅央横屋温化荷界開階寒感漢館岸起期客究急級宮球去橋業曲局銀区苦具君係軽血決研県庫湖向幸港号根祭皿仕死使始指歯詩次事持式実写者主守取酒受州拾終習集住重宿所暑助昭消商章勝乗植申身神真深進世整昔全相送想息速族他打対待代第題炭短談着注柱丁帳調追定庭笛鉄転都度投豆島湯登等動童農波配倍箱畑発反坂板皮悲美鼻筆氷表秒病品負部服福物平返勉放味命面問役薬由油有遊予羊洋葉陽様落流旅両緑礼列練路和",
+      4: "愛案以衣位茨印英栄媛塩岡億加果貨課芽賀改械害街各覚完官管関観願岐希季旗器機議求救給挙漁共協鏡競極熊訓軍郡群径景芸欠結建健験固功好香候康佐差菜最埼材崎昨札刷察参産散残氏司試児治滋辞失借種周祝順初松笑唱焼照賞臣信成省清静席積折節説浅戦選然争相倉想続卒孫帯隊達単置仲沖兆低底的典伝徒努灯働特得毒熱念敗梅博飯飛必票標不夫付府副粉兵別辺変便包法望牧末満未脈民無約勇要養浴利陸良料量輪類令冷例連老労録",
+      5: "圧囲移因永営衛易益液演応往桜可仮価河過快解格確額刊幹慣眼紀基寄規喜技義逆久旧居許境均禁句型経潔件険検絹限現減故個護効厚耕鉱構興講混査再災妻採際在財罪殺雑酸賛士支史志枝師資飼示似識質舎謝授収修述術準序招証象賞条状常情織職制性政勢精製税責績接設絶祖素総造像増則測属率損貸態団断築貯張停提程適統堂銅導特独任燃能破犯判版比肥非費備評貧布婦富武復複仏編弁保墓報豊防貿暴脈務迷綿輸余容略留領歴",
+      6: "胃異遺域宇映延沿恩我灰拡革閣割株干巻看簡危机揮貴疑吸供胸郷勤筋系敬警劇激穴券絹権憲源厳己呼誤后孝皇紅降鋼刻穀骨困砂座済裁策冊蚕至私姿視詞誌磁射捨尺若樹収宗就衆従縦縮熟純処署諸除承将傷障蒸針仁垂推寸盛聖誠宣専泉洗染銭善奏窓創装層操蔵臓存尊宅担探誕段暖値宙忠著庁頂腸潮賃痛敵展討党糖届難乳認納脳派拝背肺俳班晩否批秘腹奮並陛閉片補暮宝訪亡忘棒枚幕密盟模訳郵優幼欲翌乱卵覧裏律臨朗論"
+    };
+
+    const KANJI_GRADE_MAP = (() => {
+      const map = new Map();
+      for (let g = 1; g <= 6; g++) {
+        for (const ch of GRADE_KANJI_LIST[g]) {
+          if (!map.has(ch)) map.set(ch, g);
+        }
+      }
+      return map;
+    })();
+
+    /**
+     * 文字列に含まれるすべての漢字が指定学年以下で習う漢字かどうかを判定する
+     */
+    function isAllowedForGrade(word, grade) {
+      for (const ch of word) {
+        if (/[\u4E00-\u9FFF々]/.test(ch)) {
+          if (ch === "々") {
+            if (grade < 2) return false;
+            continue;
+          }
+          const reqGrade = KANJI_GRADE_MAP.get(ch);
+          if (!reqGrade || reqGrade > grade) {
+            return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    const KANJI_DICT_BASE = [
       // 「一」の音訓・送り仮名
-      { yomi: "いち", word: "一", g: 1 },
-      { yomi: "いつ", word: "一", g: 1 },
-      { yomi: "ひと", word: "一", g: 1 },
-      { yomi: "ひとつ", word: "一つ", g: 1 },
-      { yomi: "ひとり", word: "一人", g: 1 },
-      { yomi: "いちばん", word: "一番", g: 2 },
-      { yomi: "いっしょ", word: "一しょ", g: 1 },
-      { yomi: "いっしょう", word: "一生", g: 1 },
-      // 1年配当漢字
-      { yomi: "に", word: "二", g: 1 }, { yomi: "ふたつ", word: "二つ", g: 1 }, { yomi: "ふたり", word: "二人", g: 1 },
-      { yomi: "さん", word: "三", g: 1 }, { yomi: "みっつ", word: "三つ", g: 1 },
-      { yomi: "よん", word: "四", g: 1 }, { yomi: "し", word: "四", g: 1 }, { yomi: "よっつ", word: "四つ", g: 1 },
-      { yomi: "ご", word: "五", g: 1 }, { yomi: "いつつ", word: "五つ", g: 1 },
-      { yomi: "ろく", word: "六", g: 1 }, { yomi: "むっつ", word: "六つ", g: 1 },
-      { yomi: "なな", word: "七", g: 1 }, { yomi: "しち", word: "七", g: 1 }, { yomi: "ななつ", word: "七つ", g: 1 },
-      { yomi: "はち", word: "八", g: 1 }, { yomi: "やっつ", word: "八つ", g: 1 },
-      { yomi: "きゅう", word: "九", g: 1 }, { yomi: "く", word: "九", g: 1 }, { yomi: "ここのつ", word: "九つ", g: 1 },
-      { yomi: "じゅう", word: "十", g: 1 }, { yomi: "とお", word: "十", g: 1 },
-      { yomi: "ひゃく", word: "百", g: 1 }, { yomi: "せん", word: "千", g: 1 }, { yomi: "まん", word: "万", g: 1 }, { yomi: "えん", word: "円", g: 1 },
-      { yomi: "ひと", word: "人", g: 1 }, { yomi: "にん", word: "人", g: 1 }, { yomi: "じん", word: "人", g: 1 },
-      { yomi: "ひ", word: "日", g: 1 }, { yomi: "にち", word: "日", g: 1 }, { yomi: "まいにち", word: "毎日", g: 2 },
-      { yomi: "つき", word: "月", g: 1 }, { yomi: "がつ", word: "月", g: 1 }, { yomi: "げつ", word: "月", g: 1 },
-      { yomi: "ひ", word: "火", g: 1 }, { yomi: "か", word: "火", g: 1 },
-      { yomi: "みず", word: "水", g: 1 }, { yomi: "すい", word: "水", g: 1 },
-      { yomi: "き", word: "木", g: 1 }, { yomi: "もく", word: "木", g: 1 },
-      { yomi: "きん", word: "金", g: 1 }, { yomi: "おかね", word: "お金", g: 1 },
-      { yomi: "つち", word: "土", g: 1 }, { yomi: "ど", word: "土", g: 1 },
-      { yomi: "やま", word: "山", g: 1 }, { yomi: "さん", word: "山", g: 1 },
-      { yomi: "かわ", word: "川", g: 1 }, { yomi: "た", word: "田", g: 1 }, { yomi: "たんぼ", word: "田んぼ", g: 1 },
-      { yomi: "もり", word: "森", g: 1 }, { yomi: "はやし", word: "林", g: 1 },
-      { yomi: "はな", word: "花", g: 1 }, { yomi: "くさ", word: "草", g: 1 }, { yomi: "たけ", word: "竹", g: 1 },
-      { yomi: "いし", word: "石", g: 1 }, { yomi: "かい", word: "貝", g: 1 }, { yomi: "むし", word: "虫", g: 1 },
-      { yomi: "いぬ", word: "犬", g: 1 }, { yomi: "そら", word: "空", g: 1 }, { yomi: "あめ", word: "雨", g: 1 },
-      { yomi: "てん", word: "天", g: 1 }, { yomi: "てんき", word: "天気", g: 1 },
-      { yomi: "き", word: "気", g: 1 }, { yomi: "げんき", word: "元気", g: 1 }, { yomi: "きもち", word: "気もち", g: 1 },
-      { yomi: "うえ", word: "上", g: 1 }, { yomi: "じょうず", word: "上手", g: 1 },
-      { yomi: "した", word: "下", g: 1 }, { yomi: "へた", word: "下手", g: 1 },
-      { yomi: "なか", word: "中", g: 1 }, { yomi: "ちゅう", word: "中", g: 1 },
-      { yomi: "そと", word: "外", g: 1 }, { yomi: "みぎ", word: "右", g: 1 }, { yomi: "ひだり", word: "左", g: 1 },
-      { yomi: "おおきい", word: "大きい", g: 1 }, { yomi: "だい", word: "大", g: 1 }, { yomi: "たいせつ", word: "大切", g: 2 },
-      { yomi: "ちいさい", word: "小さい", g: 1 }, { yomi: "しょう", word: "小", g: 1 },
-      { yomi: "め", word: "目", g: 1 }, { yomi: "みみ", word: "耳", g: 1 }, { yomi: "くち", word: "口", g: 1 },
-      { yomi: "て", word: "手", g: 1 }, { yomi: "あし", word: "足", g: 1 }, { yomi: "ちから", word: "力", g: 1 },
-      { yomi: "おと", word: "音", g: 1 }, { yomi: "おんがく", word: "音楽", g: 2 },
-      // 2年配当漢字（東京書籍『新しい国語 二上・二下』準拠・全160字網羅）
-      { yomi: "かんがえる", word: "考える", g: 2 }, { yomi: "かんがえ", word: "考え", g: 2 },
-      { yomi: "おもう", word: "思う", g: 2 }, { yomi: "おもい", word: "思い", g: 2 },
-      { yomi: "いう", word: "言う", g: 2 }, { yomi: "ことば", word: "言葉", g: 3 },
-      { yomi: "はなす", word: "話す", g: 2 }, { yomi: "はなし", word: "話", g: 2 }, { yomi: "はなしあい", word: "話し合い", g: 2 },
-      { yomi: "きく", word: "聞く", g: 2 }, { yomi: "きこえる", word: "聞こえる", g: 2 },
-      { yomi: "かく", word: "書く", g: 2 }, { yomi: "よむ", word: "読む", g: 2 }, { yomi: "おんどく", word: "音読", g: 2 },
-      { yomi: "しる", word: "知る", g: 2 }, { yomi: "わかる", word: "分かる", g: 2 }, { yomi: "わける", word: "分ける", g: 2 },
-      { yomi: "つくる", word: "作る", g: 2 }, { yomi: "つかう", word: "使う", g: 2 },
-      { yomi: "たべる", word: "食べる", g: 2 }, { yomi: "くう", word: "食う", g: 2 }, { yomi: "たべもの", word: "食べ物", g: 3 },
-      { yomi: "のむ", word: "飲む", g: 3 }, { yomi: "かう", word: "買う", g: 2 }, { yomi: "うる", word: "売る", g: 2 },
-      { yomi: "いく", word: "行く", g: 2 }, { yomi: "くる", word: "来る", g: 2 }, { yomi: "かえる", word: "帰る", g: 2 },
-      { yomi: "あるく", word: "歩く", g: 2 }, { yomi: "はしる", word: "走る", g: 2 }, { yomi: "とまる", word: "止まる", g: 2 },
-      { yomi: "あう", word: "会う", g: 2 }, { yomi: "あう", word: "合う", g: 2 }, { yomi: "あわせる", word: "合わせる", g: 2 },
-      { yomi: "あつまる", word: "集まる", g: 3 }, { yomi: "とおる", word: "通る", g: 2 }, { yomi: "とおす", word: "通す", g: 2 },
-      { yomi: "ひく", word: "引く", g: 2 }, { yomi: "きる", word: "切る", g: 2 }, { yomi: "あたる", word: "当たる", g: 2 },
-      { yomi: "まわる", word: "回る", g: 2 }, { yomi: "うごく", word: "動く", g: 3 }, { yomi: "はたらく", word: "働く", g: 4 },
-      { yomi: "おしえる", word: "教える", g: 2 }, { yomi: "おそわる", word: "教わる", g: 2 },
-      { yomi: "はかる", word: "計る", g: 2 }, { yomi: "けいさん", word: "計算", g: 2 }, { yomi: "かぞえる", word: "数える", g: 2 },
-      { yomi: "ともだち", word: "友だち", g: 2 }, { yomi: "ゆうじん", word: "友人", g: 2 },
-      { yomi: "かぞく", word: "家ぞく", g: 2 }, { yomi: "おや", word: "親", g: 2 }, { yomi: "おとうさん", word: "お父さん", g: 2 }, { yomi: "おかあさん", word: "お母さん", g: 2 },
-      { yomi: "おにいさん", word: "お兄さん", g: 2 }, { yomi: "おねえさん", word: "お姉さん", g: 2 }, { yomi: "おとうと", word: "弟", g: 2 }, { yomi: "いもうと", word: "妹", g: 2 },
-      { yomi: "じぶん", word: "自分", g: 2 }, { yomi: "みんな", word: "皆", g: 6 },
-      { yomi: "じかん", word: "時間", g: 2 }, { yomi: "とけい", word: "時計", g: 2 }, { yomi: "あいだ", word: "間", g: 2 }, { yomi: "とき", word: "時", g: 2 },
-      { yomi: "まいにち", word: "毎日", g: 2 }, { yomi: "きょう", word: "今日", g: 2 }, { yomi: "こんかい", word: "今回", g: 2 },
-      { yomi: "あした", word: "明日", g: 2 }, { yomi: "きのう", word: "昨日", g: 4 }, { yomi: "しゅう", word: "週", g: 2 },
-      { yomi: "あさ", word: "朝", g: 2 }, { yomi: "ひる", word: "昼", g: 2 }, { yomi: "よる", word: "夜", g: 2 },
-      { yomi: "ごぜん", word: "午前", g: 2 }, { yomi: "ごご", word: "午後", g: 2 }, { yomi: "ようび", word: "曜日", g: 2 },
-      { yomi: "はる", word: "春", g: 2 }, { yomi: "なつ", word: "夏", g: 2 }, { yomi: "あき", word: "秋", g: 2 }, { yomi: "ふゆ", word: "冬", g: 2 },
-      { yomi: "うみ", word: "海", g: 2 }, { yomi: "いけ", word: "池", g: 2 }, { yomi: "たに", word: "谷", g: 2 }, { yomi: "いわ", word: "岩", g: 2 },
-      { yomi: "ほし", word: "星", g: 2 }, { yomi: "くも", word: "雲", g: 2 }, { yomi: "かぜ", word: "風", g: 2 }, { yomi: "ゆき", word: "雪", g: 2 },
-      { yomi: "ひかり", word: "光", g: 2 }, { yomi: "いろ", word: "色", g: 2 }, { yomi: "きいろ", word: "黄色", g: 2 }, { yomi: "ちゃいろ", word: "茶色", g: 2 },
-      { yomi: "のはら", word: "野原", g: 2 }, { yomi: "そうげん", word: "草原", g: 2 }, { yomi: "しんりん", word: "森林", g: 2 },
-      { yomi: "とり", word: "鳥", g: 2 }, { yomi: "うま", word: "馬", g: 2 }, { yomi: "うし", word: "牛", g: 2 }, { yomi: "さかな", word: "魚", g: 2 },
-      { yomi: "こころ", word: "心", g: 2 }, { yomi: "からだ", word: "体", g: 2 }, { yomi: "あたま", word: "頭", g: 2 }, { yomi: "かお", word: "顔", g: 2 }, { yomi: "くび", word: "首", g: 2 }, { yomi: "け", word: "毛", g: 2 }, { yomi: "こえ", word: "声", g: 2 },
-      { yomi: "いえ", word: "家", g: 2 }, { yomi: "へや", word: "部屋", g: 3 }, { yomi: "もん", word: "門", g: 2 }, { yomi: "と", word: "戸", g: 2 },
-      { yomi: "みち", word: "道", g: 2 }, { yomi: "みせ", word: "店", g: 2 }, { yomi: "いちば", word: "市場", g: 2 }, { yomi: "かいしゃ", word: "会社", g: 2 },
-      { yomi: "ばしょ", word: "場しょ", g: 2 }, { yomi: "こうえん", word: "公園", g: 2 }, { yomi: "ちず", word: "地図", g: 2 },
-      { yomi: "ひがし", word: "東", g: 2 }, { yomi: "にし", word: "西", g: 2 }, { yomi: "みなみ", word: "南", g: 2 }, { yomi: "きた", word: "北", g: 2 },
-      { yomi: "くに", word: "国", g: 2 }, { yomi: "がいこく", word: "外国", g: 2 }, { yomi: "こくご", word: "国語", g: 2 }, { yomi: "さんすう", word: "算数", g: 2 },
-      { yomi: "りか", word: "理科", g: 2 }, { yomi: "せいかつ", word: "生活", g: 2 }, { yomi: "ずこう", word: "図工", g: 2 }, { yomi: "しゃかい", word: "社会", g: 2 },
-      { yomi: "としょしつ", word: "図書室", g: 2 }, { yomi: "きょうしつ", word: "教室", g: 2 }, { yomi: "てがみ", word: "手紙", g: 2 },
-      { yomi: "え", word: "絵", g: 2 }, { yomi: "うた", word: "歌", g: 2 }, { yomi: "かた", word: "方", g: 2 }, { yomi: "かたち", word: "形", g: 2 },
-      { yomi: "かず", word: "数", g: 2 }, { yomi: "おおい", word: "多い", g: 2 }, { yomi: "すくない", word: "少ない", g: 2 }, { yomi: "すこし", word: "少し", g: 2 },
-      { yomi: "ながい", word: "長い", g: 2 }, { yomi: "みじかい", word: "短い", g: 3 }, { yomi: "ふとい", word: "太い", g: 2 }, { yomi: "ほそい", word: "細い", g: 2 },
-      { yomi: "たかい", word: "高い", g: 2 }, { yomi: "ひくい", word: "低い", g: 4 },
-      { yomi: "ひろい", word: "広い", g: 2 }, { yomi: "せまい", word: "狭い", g: 6 },
-      { yomi: "あたらしい", word: "新しい", g: 2 }, { yomi: "ふるい", word: "古い", g: 2 },
-      { yomi: "あかるい", word: "明るい", g: 2 }, { yomi: "くらい", word: "暗い", g: 3 },
-      { yomi: "つよい", word: "強い", g: 2 }, { yomi: "よわい", word: "弱い", g: 2 },
-      { yomi: "ちかい", word: "近い", g: 2 }, { yomi: "とおい", word: "遠い", g: 2 },
-      { yomi: "おなじ", word: "同じ", g: 2 }, { yomi: "ちがう", word: "違う", g: 4 },
-      { yomi: "たすける", word: "助ける", g: 3 }, { yomi: "まもる", word: "守る", g: 3 },
-      { yomi: "こたえる", word: "答える", g: 2 }, { yomi: "こたえ", word: "答え", g: 2 },
-      { yomi: "げんき", word: "元気", g: 2 }, { yomi: "てんき", word: "天気", g: 2 }, { yomi: "はれ", word: "晴れ", g: 2 },
-      { yomi: "くみ", word: "組", g: 2 }, { yomi: "ばん", word: "番", g: 2 }, { yomi: "だい", word: "台", g: 2 }, { yomi: "ふね", word: "船", g: 2 },
-      { yomi: "まるい", word: "丸い", g: 2 }, { yomi: "てん", word: "点", g: 2 }, { yomi: "せん", word: "線", g: 2 }, { yomi: "かど", word: "角", g: 2 },
-      { yomi: "にく", word: "肉", g: 2 }, { yomi: "こめ", word: "米", g: 2 }, { yomi: "むぎ", word: "麦", g: 2 }, { yomi: "やさい", word: "野さい", g: 2 },
-      { yomi: "うち", word: "内", g: 2 }, { yomi: "うしろ", word: "後ろ", g: 2 }, { yomi: "半", word: "半", g: 2 }, { yomi: "はんぶん", word: "半分", g: 2 },
-      { yomi: "じょうず", word: "上手", g: 2 }, { yomi: "へた", word: "下手", g: 2 }, { yomi: "さいのう", word: "才能", g: 5 }, { yomi: "てんさい", word: "天才", g: 2 },
-      { yomi: "ちち", word: "父", g: 2 }, { yomi: "はは", word: "母", g: 2 }, { yomi: "あに", word: "兄", g: 2 }, { yomi: "あね", word: "姉", g: 2 },
-      { yomi: "うたう", word: "歌う", g: 2 }, { yomi: "なく", word: "鳴く", g: 2 }, { yomi: "しゅくだい", word: "宿題", g: 3 }, { yomi: "しゅくだい", word: "宿題", g: 2 },
+      { yomi: "いち", word: "一" },
+      { yomi: "いつ", word: "一" },
+      { yomi: "ひと", word: "一" },
+      { yomi: "ひとつ", word: "一つ" },
+      { yomi: "ひとり", word: "一人" },
+      { yomi: "いちばん", word: "一番" },
+      { yomi: "いっしょ", word: "一しょ" },
+      { yomi: "いっしょう", word: "一生" },
+      // 1年配当漢字（全80字・音訓・熟語）
+      { yomi: "う", word: "右" }, { yomi: "ゆう", word: "右" }, { yomi: "みぎ", word: "右" },
+      { yomi: "う", word: "雨" }, { yomi: "あめ", word: "雨" }, { yomi: "あま", word: "雨" },
+      { yomi: "えん", word: "円" }, { yomi: "まるい", word: "円い" },
+      { yomi: "おう", word: "王" }, { yomi: "おうさま", word: "王さま" }, { yomi: "おうじ", word: "王子" },
+      { yomi: "おん", word: "音" }, { yomi: "いん", word: "音" }, { yomi: "おと", word: "音" }, { yomi: "ね", word: "音" }, { yomi: "おんがく", word: "音楽" },
+      { yomi: "か", word: "下" }, { yomi: "げ", word: "下" }, { yomi: "した", word: "下" }, { yomi: "しも", word: "下" }, { yomi: "もと", word: "下" }, { yomi: "さげる", word: "下げる" }, { yomi: "さがる", word: "下がる" }, { yomi: "くだる", word: "下る" }, { yomi: "くだす", word: "下す" }, { yomi: "くださる", word: "下さる" }, { yomi: "おろす", word: "下ろす" }, { yomi: "おりる", word: "下りる" }, { yomi: "へた", word: "下手" },
+      { yomi: "か", word: "火" }, { yomi: "ひ", word: "火" }, { yomi: "ほ", word: "火" }, { yomi: "かようび", word: "火曜日" }, { yomi: "かじ", word: "火事" }, { yomi: "かざん", word: "火山" },
+      { yomi: "か", word: "花" }, { yomi: "はな", word: "花" }, { yomi: "はなび", word: "花火" }, { yomi: "はなみ", word: "花見" },
+      { yomi: "かい", word: "貝" }, { yomi: "かいがら", word: "貝がら" },
+      { yomi: "がく", word: "学" }, { yomi: "まなぶ", word: "学ぶ" }, { yomi: "がっこう", word: "学校" }, { yomi: "がくねん", word: "学年" }, { yomi: "がっきゅう", word: "学級" }, { yomi: "しょうがっこう", word: "小学校" }, { yomi: "ちゅうがっこう", word: "中学校" },
+      { yomi: "き", word: "気" }, { yomi: "け", word: "気" }, { yomi: "げんき", word: "元気" }, { yomi: "きもち", word: "気もち" }, { yomi: "てんき", word: "天気" }, { yomi: "くうき", word: "空気" }, { yomi: "でんき", word: "電気" },
+      { yomi: "きゅう", word: "九" }, { yomi: "く", word: "九" }, { yomi: "ここの", word: "九" }, { yomi: "ここのつ", word: "九つ" }, { yomi: "くがつ", word: "九月" },
+      { yomi: "きゅう", word: "休" }, { yomi: "やすむ", word: "休む" }, { yomi: "やすまる", word: "休まる" }, { yomi: "やすめる", word: "休める" }, { yomi: "やすみ", word: "休み" }, { yomi: "きゅうけい", word: "休憩" },
+      { yomi: "ぎょく", word: "玉" }, { yomi: "たま", word: "玉" }, { yomi: "しゃぼんだま", word: "しゃぼん玉" },
+      { yomi: "きん", word: "金" }, { yomi: "こん", word: "金" }, { yomi: "かね", word: "金" }, { yomi: "かな", word: "金" }, { yomi: "おかね", word: "お金" }, { yomi: "きんようび", word: "金曜日" }, { yomi: "きんぎょ", word: "金魚" },
+      { yomi: "くう", word: "空" }, { yomi: "そら", word: "空" }, { yomi: "あく", word: "空く" }, { yomi: "あける", word: "空ける" }, { yomi: "から", word: "空" }, { yomi: "あおぞら", word: "青空" },
+      { yomi: "げつ", word: "月" }, { yomi: "がつ", word: "月" }, { yomi: "つき", word: "月" }, { yomi: "げつようび", word: "月曜日" }, { yomi: "まんげつ", word: "満月" },
+      { yomi: "けん", word: "犬" }, { yomi: "いぬ", word: "犬" }, { yomi: "こいぬ", word: "子犬" },
+      { yomi: "けん", word: "見" }, { yomi: "みる", word: "見る" }, { yomi: "みえる", word: "見える" }, { yomi: "みせる", word: "見せる" }, { yomi: "けんがく", word: "見学" }, { yomi: "はっけん", word: "発見" },
+      { yomi: "ご", word: "五" }, { yomi: "いつ", word: "五" }, { yomi: "いつつ", word: "五つ" }, { yomi: "ごがつ", word: "五月" },
+      { yomi: "こう", word: "口" }, { yomi: "く", word: "口" }, { yomi: "くち", word: "口" }, { yomi: "いりぐち", word: "入り口" }, { yomi: "でぐち", word: "出口" },
+      { yomi: "こう", word: "校" }, { yomi: "こうちょう", word: "校長" }, { yomi: "こうてい", word: "校庭" }, { yomi: "こうしゃ", word: "校舎" },
+      { yomi: "さ", word: "左" }, { yomi: "ひだり", word: "左" }, { yomi: "ひだりて", word: "左手" },
+      { yomi: "さん", word: "三" }, { yomi: "み", word: "三" }, { yomi: "みつ", word: "三つ" }, { yomi: "みっつ", word: "三つ" }, { yomi: "さんがつ", word: "三月" },
+      { yomi: "さん", word: "山" }, { yomi: "やま", word: "山" }, { yomi: "ふじさん", word: "ふじ山" },
+      { yomi: "し", word: "子" }, { yomi: "す", word: "子" }, { yomi: "こ", word: "子" }, { yomi: "こども", word: "子ども" }, { yomi: "おんなのこ", word: "女の子" }, { yomi: "おとこのこ", word: "男の子" },
+      { yomi: "し", word: "四" }, { yomi: "よ", word: "四" }, { yomi: "よつ", word: "四つ" }, { yomi: "よっつ", word: "四つ" }, { yomi: "よん", word: "四" }, { yomi: "しがつ", word: "四月" },
+      { yomi: "し", word: "糸" }, { yomi: "いと", word: "糸" }, { yomi: "けいと", word: "毛糸" },
+      { yomi: "じ", word: "字" }, { yomi: "あざ", word: "字" }, { yomi: "かんじ", word: "漢字" }, { yomi: "もじ", word: "文字" }, { yomi: "すうじ", word: "数字" },
+      { yomi: "じ", word: "耳" }, { yomi: "みみ", word: "耳" },
+      { yomi: "しち", word: "七" }, { yomi: "なな", word: "七" }, { yomi: "ななつ", word: "七つ" }, { yomi: "なの", word: "七" }, { yomi: "しちがつ", word: "七月" },
+      { yomi: "しゃ", word: "車" }, { yomi: "くるま", word: "車" }, { yomi: "でんしゃ", word: "電車" }, { yomi: "じどうしゃ", word: "自動車" }, { yomi: "じてんしゃ", word: "自転車" },
+      { yomi: "しゅ", word: "手" }, { yomi: "て", word: "手" }, { yomi: "た", word: "手" }, { yomi: "じょうず", word: "上手" }, { yomi: "てがみ", word: "手紙" },
+      { yomi: "じゅう", word: "十" }, { yomi: "じっ", word: "十" }, { yomi: "とお", word: "十" }, { yomi: "と", word: "十" }, { yomi: "じゅうがつ", word: "十月" },
+      { yomi: "しゅつ", word: "出" }, { yomi: "すい", word: "出" }, { yomi: "でる", word: "出る" }, { yomi: "だす", word: "出す" }, { yomi: "しゅっぱつ", word: "出発" },
+      { yomi: "じょ", word: "女" }, { yomi: "にょ", word: "女" }, { yomi: "にょう", word: "女" }, { yomi: "おんな", word: "女" }, { yomi: "め", word: "女" }, { yomi: "じょし", word: "女子" },
+      { yomi: "しょう", word: "小" }, { yomi: "ちいさい", word: "小さい", adjNa: true }, { yomi: "こ", word: "小" }, { yomi: "お", word: "小" }, { yomi: "しょうがくせい", word: "小学生" },
+      { yomi: "じょう", word: "上" }, { yomi: "しょう", word: "上" }, { yomi: "うえ", word: "上" }, { yomi: "うわ", word: "上" }, { yomi: "かみ", word: "上" }, { yomi: "あげる", word: "上げる" }, { yomi: "あがる", word: "上がる" }, { yomi: "のぼる", word: "上る" }, { yomi: "のぼせる", word: "上せる" }, { yomi: "のぼす", word: "上す" },
+      { yomi: "しん", word: "森" }, { yomi: "もり", word: "森" }, { yomi: "しんりん", word: "森林" },
+      { yomi: "じん", word: "人" }, { yomi: "にん", word: "人" }, { yomi: "ひと", word: "人" }, { yomi: "にんげん", word: "人間" }, { yomi: "おとな", word: "大人" },
+      { yomi: "すい", word: "水" }, { yomi: "みず", word: "水" }, { yomi: "すいようび", word: "水曜日" }, { yomi: "すいえい", word: "水泳" },
+      { yomi: "せい", word: "正" }, { yomi: "しょう", word: "正" }, { yomi: "ただしい", word: "正しい" }, { yomi: "ただす", word: "正す" }, { yomi: "まさ", word: "正" }, { yomi: "せいかい", word: "正解" }, { yomi: "おしょうがつ", word: "お正月" },
+      { yomi: "せい", word: "生" }, { yomi: "しょう", word: "生" }, { yomi: "いきる", word: "生きる" }, { yomi: "いかす", word: "生かす" }, { yomi: "いける", word: "生ける" }, { yomi: "うまれる", word: "生まれる" }, { yomi: "うむ", word: "生む" }, { yomi: "おう", word: "生う" }, { yomi: "はえる", word: "生える" }, { yomi: "はやす", word: "生やす" }, { yomi: "き", word: "生" }, { yomi: "なま", word: "生" }, { yomi: "せんせい", word: "先生" }, { yomi: "せいかつ", word: "生活" }, { yomi: "いきもの", word: "生き物" },
+      { yomi: "せい", word: "青" }, { yomi: "しょう", word: "青" }, { yomi: "あお", word: "青" }, { yomi: "あおい", word: "青い" },
+      { yomi: "せき", word: "夕" }, { yomi: "ゆう", word: "夕" }, { yomi: "ゆうがた", word: "夕方" }, { yomi: "ゆうやけ", word: "夕やけ" },
+      { yomi: "せき", word: "石" }, { yomi: "しゃく", word: "石" }, { yomi: "こく", word: "石" }, { yomi: "いし", word: "石" }, { yomi: "いしころ", word: "石ころ" },
+      { yomi: "せき", word: "赤" }, { yomi: "しゃく", word: "赤" }, { yomi: "あか", word: "赤" }, { yomi: "あかい", word: "赤い" }, { yomi: "あからむ", word: "赤らむ" }, { yomi: "あからめる", word: "赤らめる" }, { yomi: "あかちゃん", word: "赤ちゃん" },
+      { yomi: "せん", word: "千" }, { yomi: "ち", word: "千" }, { yomi: "せんえん", word: "千円" },
+      { yomi: "せん", word: "川" }, { yomi: "かわ", word: "川" }, { yomi: "おがわ", word: "小川" },
+      { yomi: "せん", word: "先" }, { yomi: "さき", word: "先" }, { yomi: "さきに", word: "先に" },
+      { yomi: "そう", word: "早" }, { yomi: "さっ", word: "早" }, { yomi: "はやい", word: "早い" }, { yomi: "はやまる", word: "早まる" }, { yomi: "はやめる", word: "早める" }, { yomi: "はやおき", word: "早起き" },
+      { yomi: "そう", word: "草" }, { yomi: "くさ", word: "草" }, { yomi: "くさはら", word: "草はら" },
+      { yomi: "そく", word: "足" }, { yomi: "あし", word: "足" }, { yomi: "たりる", word: "足りる" }, { yomi: "たる", word: "足る" }, { yomi: "たす", word: "足す" }, { yomi: "えんそく", word: "遠足" },
+      { yomi: "そん", word: "村" }, { yomi: "むら", word: "村" },
+      { yomi: "だい", word: "大" }, { yomi: "たい", word: "大" }, { yomi: "おお", word: "大" }, { yomi: "おおきい", word: "大きい", adjNa: true }, { yomi: "おおいに", word: "大いに" }, { yomi: "たいせつ", word: "大切" }, { yomi: "だいじ", word: "大事" }, { yomi: "だいすき", word: "大好き" },
+      { yomi: "だん", word: "男" }, { yomi: "なん", word: "男" }, { yomi: "おとこ", word: "男" }, { yomi: "だんし", word: "男子" },
+      { yomi: "ちく", word: "竹" }, { yomi: "たけ", word: "竹" }, { yomi: "たけのこ", word: "竹のこ" },
+      { yomi: "ちゅう", word: "中" }, { yomi: "なか", word: "中" }, { yomi: "いちにちじゅう", word: "一日中" },
+      { yomi: "ちゅう", word: "虫" }, { yomi: "むし", word: "虫" }, { yomi: "こんちゅう", word: "こん虫" },
+      { yomi: "ちょう", word: "町" }, { yomi: "まち", word: "町" },
+      { yomi: "てん", word: "天" }, { yomi: "あめ", word: "天" }, { yomi: "あま", word: "天" },
+      { yomi: "でん", word: "田" }, { yomi: "た", word: "田" }, { yomi: "たんぼ", word: "田んぼ" },
+      { yomi: "ど", word: "土" }, { yomi: "と", word: "土" }, { yomi: "つち", word: "土" }, { yomi: "どようび", word: "土曜日" },
+      { yomi: "に", word: "二" }, { yomi: "ふた", word: "二" }, { yomi: "ふたつ", word: "二つ" }, { yomi: "ふたり", word: "二人" }, { yomi: "にがつ", word: "二月" },
+      { yomi: "にち", word: "日" }, { yomi: "じつ", word: "日" }, { yomi: "ひ", word: "日" }, { yomi: "か", word: "日" }, { yomi: "まいにち", word: "毎日" }, { yomi: "にちようび", word: "日曜日" },
+      { yomi: "にゅう", word: "入" }, { yomi: "いる", word: "入る" }, { yomi: "いれる", word: "入れる" }, { yomi: "はいる", word: "入る" }, { yomi: "にゅうがく", word: "入学" },
+      { yomi: "ねん", word: "年" }, { yomi: "とし", word: "年" }, { yomi: "いちねんせい", word: "一年生" }, { yomi: "まいとし", word: "毎年" },
+      { yomi: "はく", word: "白" }, { yomi: "びゃく", word: "白" }, { yomi: "しろ", word: "白" }, { yomi: "しら", word: "白" }, { yomi: "しろい", word: "白い" },
+      { yomi: "はち", word: "八" }, { yomi: "や", word: "八" }, { yomi: "やつ", word: "八つ" }, { yomi: "やっつ", word: "八つ" }, { yomi: "よう", word: "八" }, { yomi: "はちがつ", word: "八月" },
+      { yomi: "ひゃく", word: "百" }, { yomi: "ひゃくえん", word: "百円" },
+      { yomi: "ぶん", word: "文" }, { yomi: "もん", word: "文" }, { yomi: "ふみ", word: "文" }, { yomi: "さくぶん", word: "作文" }, { yomi: "ぶんしょう", word: "文章" },
+      { yomi: "ぼく", word: "木" }, { yomi: "もく", word: "木" }, { yomi: "き", word: "木" }, { yomi: "こ", word: "木" }, { yomi: "もくようび", word: "木曜日" },
+      { yomi: "ほん", word: "本" }, { yomi: "もと", word: "本" }, { yomi: "ほんとう", word: "本当" }, { yomi: "えほん", word: "絵本" },
+      { yomi: "めい", word: "名" }, { yomi: "みょう", word: "名" }, { yomi: "な", word: "名" }, { yomi: "なまえ", word: "名前" }, { yomi: "ゆうめい", word: "有名" },
+      { yomi: "もく", word: "目" }, { yomi: "ぼく", word: "目" }, { yomi: "め", word: "目" }, { yomi: "ま", word: "目" }, { yomi: "もくてき", word: "目的" },
+      { yomi: "りつ", word: "立" }, { yomi: "りゅう", word: "立" }, { yomi: "たつ", word: "立つ" }, { yomi: "たてる", word: "立てる" }, { yomi: "りっぱ", word: "立っぱ" },
+      { yomi: "りょく", word: "力" }, { yomi: "りき", word: "力" }, { yomi: "ちから", word: "力" }, { yomi: "きょうりょく", word: "協力" }, { yomi: "どりょく", word: "努力" },
+      { yomi: "りん", word: "林" }, { yomi: "はやし", word: "林" },
+      { yomi: "ろく", word: "六" }, { yomi: "む", word: "六" }, { yomi: "むつ", word: "六つ" }, { yomi: "むっつ", word: "六つ" }, { yomi: "むい", word: "六" }, { yomi: "ろくがつ", word: "六月" },
 
-      // 3年配当漢字
-      { yomi: "いけん", word: "意見", g: 3 }, { yomi: "りゆう", word: "理由", g: 3 },
-      { yomi: "しょうばい", word: "商売", g: 3 }, { yomi: "とうげ", word: "峠", g: 3 },
-      // 4・5・6年配当漢字（4年上教科書の新出漢字・学習用語を網羅）
-      { yomi: "たちば", word: "立場", g: 4 }, { yomi: "ぐたいれい", word: "具体例", g: 4 },
-      { yomi: "ゆうき", word: "勇気", g: 4 }, { yomi: "せんそう", word: "戦争", g: 4 },
-      { yomi: "がっき", word: "楽器", g: 4 }, { yomi: "そうこ", word: "倉庫", g: 4 },
-      { yomi: "みらい", word: "未来", g: 4 },
-      { yomi: "れきし", word: "歴史", g: 5 }, { yomi: "ぶんか", word: "文化", g: 3 },
-      { yomi: "でんとう", word: "伝統", g: 5 }, { yomi: "じょうほう", word: "情報", g: 5 },
-      { yomi: "ぎじゅつ", word: "技術", g: 5 }, { yomi: "しゅうがくりょこう", word: "修学旅行", g: 5 },
-      // 5年教科書（東京書籍『新しい国語 五』）新出漢字・重要語彙
-      { yomi: "たしかめる", word: "確かめる", g: 5 }, { yomi: "たしか", word: "確か", g: 5 },
-      { yomi: "こじん", word: "個人", g: 5 }, { yomi: "いっこ", word: "一個", g: 5 },
-      { yomi: "あらわれる", word: "現れる", g: 5 }, { yomi: "ひょうげん", word: "表現", g: 5 },
-      { yomi: "ふくすう", word: "複数", g: 5 }, { yomi: "ぜっく", word: "絶句", g: 5 },
-      { yomi: "ゆめ", word: "夢", g: 5 }, { yomi: "ひさしい", word: "久しい", g: 5 },
-      { yomi: "しんじょう", word: "心情", g: 5 }, { yomi: "そうぞう", word: "想像", g: 5 },
-      { yomi: "える", word: "得る", g: 5 }, { yomi: "じっさい", word: "実際", g: 5 },
-      { yomi: "しつもん", word: "質問", g: 5 }, { yomi: "ないよう", word: "内容", g: 5 },
-      { yomi: "きけん", word: "危険", g: 5 }, { yomi: "まじる", word: "混じる", g: 5 },
-      { yomi: "さいがい", word: "災害", g: 5 }, { yomi: "かげき", word: "過激", g: 5 },
-      { yomi: "こうふん", word: "興奮", g: 5 }, { yomi: "せいかく", word: "性格", g: 5 },
-      { yomi: "こうせい", word: "構成", g: 5 }, { yomi: "せつぞく", word: "接続", g: 5 },
-      { yomi: "きんし", word: "禁止", g: 5 }, { yomi: "さんせい", word: "賛成", g: 5 },
-      { yomi: "どくりつ", word: "独立", g: 5 }, { yomi: "かいてき", word: "快適", g: 5 },
-      { yomi: "ざつだん", word: "雑談", g: 5 }, { yomi: "ちしき", word: "知識", g: 5 },
-      { yomi: "くらべる", word: "比べる", g: 5 }, { yomi: "せいけつ", word: "清潔", g: 5 },
-      { yomi: "せいしん", word: "精神", g: 5 }, { yomi: "しゅっぱん", word: "出版", g: 5 },
-      { yomi: "いし", word: "意志", g: 5 }, { yomi: "えいえん", word: "永遠", g: 5 },
-      { yomi: "きこうぶん", word: "紀行文", g: 5 }, { yomi: "おりもの", word: "織物", g: 5 },
-      { yomi: "しょくば", word: "職場", g: 5 }, { yomi: "まかせる", word: "任せる", g: 5 },
-      { yomi: "しょうたい", word: "招待", g: 5 }, { yomi: "たいど", word: "態度", g: 5 },
-      { yomi: "かてい", word: "仮定", g: 5 }, { yomi: "だんてい", word: "断定", g: 5 },
-      { yomi: "よそく", word: "予測", g: 5 }, { yomi: "じょうけん", word: "条件", g: 5 },
-      { yomi: "ちょうかん", word: "朝刊", g: 5 }, { yomi: "へいきん", word: "平均", g: 5 },
-      { yomi: "じけん", word: "事件", g: 5 }, { yomi: "つねに", word: "常に", g: 5 },
-      { yomi: "せいじ", word: "政治", g: 5 }, { yomi: "へんしゅう", word: "編集", g: 5 },
-      { yomi: "きほん", word: "基本", g: 5 }, { yomi: "しゅうせい", word: "修正", g: 5 },
-      { yomi: "てきせつ", word: "適切", g: 5 }, { yomi: "じょろん", word: "序論", g: 5 },
-      { yomi: "かいけつ", word: "解決", g: 5 }, { yomi: "へらす", word: "減らす", g: 5 },
-      { yomi: "のべる", word: "述べる", g: 5 }, { yomi: "きじゅん", word: "基準", g: 5 },
-      { yomi: "まよう", word: "迷う", g: 5 }, { yomi: "かす", word: "貸す", g: 5 },
-      { yomi: "そんがい", word: "損害", g: 5 }, { yomi: "せいよう", word: "西洋", g: 5 },
-      { yomi: "つくる", word: "造る", g: 5 }, { yomi: "よりそう", word: "寄りそう", g: 5 },
-      { yomi: "よぼう", word: "予防", g: 5 }, { yomi: "ひじょう", word: "非常", g: 5 },
-      { yomi: "せきにん", word: "責任", g: 5 }, { yomi: "やぶる", word: "破る", g: 5 },
-      { yomi: "えだ", word: "枝", g: 5 }, { yomi: "せんもん", word: "専門", g: 5 },
-      { yomi: "かち", word: "価値", g: 5 }, { yomi: "ぎゃくせつ", word: "逆接", g: 5 },
-      { yomi: "でんとう", word: "伝統", g: 5 }, { yomi: "ゆにゅう", word: "輸入", g: 5 },
-      { yomi: "ささえる", word: "支える", g: 5 }, { yomi: "かた", word: "型", g: 5 },
-      { yomi: "ふたたび", word: "再び", g: 5 }, { yomi: "かぎる", word: "限る", g: 5 },
-      { yomi: "こうか", word: "効果", g: 5 }, { yomi: "ほご", word: "保護", g: 5 },
-      { yomi: "おうふく", word: "往復", g: 5 }, { yomi: "たもつ", word: "保つ", g: 5 },
+      // 2年配当漢字（全160字・音訓・熟語）
+      { yomi: "いん", word: "引" }, { yomi: "ひく", word: "引く" }, { yomi: "ひける", word: "引ける" },
+      { yomi: "う", word: "羽" }, { yomi: "は", word: "羽" }, { yomi: "はね", word: "羽" },
+      { yomi: "うん", word: "雲" }, { yomi: "くも", word: "雲" },
+      { yomi: "えん", word: "園" }, { yomi: "その", word: "園" }, { yomi: "どうぶつえん", word: "動物園" },
+      { yomi: "えん", word: "遠" }, { yomi: "おん", word: "遠" }, { yomi: "とおい", word: "遠い" },
+      { yomi: "か", word: "何" }, { yomi: "なに", word: "何" }, { yomi: "なん", word: "何" },
+      { yomi: "か", word: "科" }, { yomi: "りか", word: "理科" }, { yomi: "きょうかしょ", word: "教科書" },
+      { yomi: "か", word: "夏" }, { yomi: "げ", word: "夏" }, { yomi: "なつ", word: "夏" }, { yomi: "なつやすみ", word: "夏休み" },
+      { yomi: "か", word: "家" }, { yomi: "け", word: "家" }, { yomi: "いえ", word: "家" }, { yomi: "や", word: "家" }, { yomi: "かぞく", word: "家族" },
+      { yomi: "か", word: "歌" }, { yomi: "うた", word: "歌" }, { yomi: "うたう", word: "歌う" },
+      { yomi: "が", word: "画" }, { yomi: "かく", word: "画" }, { yomi: "けいかく", word: "計画" }, { yomi: "えいが", word: "映画" },
+      { yomi: "かい", word: "回" }, { yomi: "え", word: "回" }, { yomi: "まわる", word: "回る" }, { yomi: "まわす", word: "回す" }, { yomi: "こんかい", word: "今回" },
+      { yomi: "かい", word: "会" }, { yomi: "え", word: "会" }, { yomi: "あう", word: "会う" }, { yomi: "かいしゃ", word: "会社" }, { yomi: "はなしあい", word: "話し合い" },
+      { yomi: "かい", word: "海" }, { yomi: "うみ", word: "海" },
+      { yomi: "かい", word: "絵" }, { yomi: "え", word: "絵" },
+      { yomi: "がい", word: "外" }, { yomi: "げ", word: "外" }, { yomi: "そと", word: "外" }, { yomi: "ほか", word: "外" }, { yomi: "はずす", word: "外す" }, { yomi: "はずれる", word: "外れる" }, { yomi: "がいこく", word: "外国" },
+      { yomi: "かく", word: "角" }, { yomi: "かど", word: "角" }, { yomi: "つの", word: "角" }, { yomi: "さんかく", word: "三角" },
+      { yomi: "がく", word: "楽" }, { yomi: "らく", word: "楽" }, { yomi: "たのしい", word: "楽しい" }, { yomi: "たのしむ", word: "楽しむ" },
+      { yomi: "かつ", word: "活" }, { yomi: "かつどう", word: "活動" }, { yomi: "かつやく", word: "活躍" },
+      { yomi: "かん", word: "間" }, { yomi: "けん", word: "間" }, { yomi: "あいだ", word: "間" }, { yomi: "ま", word: "間" }, { yomi: "じかん", word: "時間" },
+      { yomi: "がん", word: "丸" }, { yomi: "まる", word: "丸" }, { yomi: "まるい", word: "丸い" }, { yomi: "まるめる", word: "丸める" },
+      { yomi: "がん", word: "岩" }, { yomi: "いわ", word: "岩" },
+      { yomi: "がん", word: "顔" }, { yomi: "かお", word: "顔" }, { yomi: "えがお", word: "笑顔" },
+      { yomi: "き", word: "汽" }, { yomi: "きしゃ", word: "汽車" },
+      { yomi: "き", word: "記" }, { yomi: "しるす", word: "記す" }, { yomi: "にっき", word: "日記" }, { yomi: "きろく", word: "記録" },
+      { yomi: "き", word: "帰" }, { yomi: "かえる", word: "帰る" }, { yomi: "かえす", word: "返す" },
+      { yomi: "きゅう", word: "弓" }, { yomi: "ゆみ", word: "弓" },
+      { yomi: "ぎゅう", word: "牛" }, { yomi: "うし", word: "牛" }, { yomi: "ぎゅうにゅう", word: "牛乳" },
+      { yomi: "ぎょ", word: "魚" }, { yomi: "うお", word: "魚" }, { yomi: "さかな", word: "魚" },
+      { yomi: "きょう", word: "京" }, { yomi: "けい", word: "京" }, { yomi: "とうきょう", word: "東京" },
+      { yomi: "きょう", word: "強" }, { yomi: "ごう", word: "強" }, { yomi: "つよい", word: "強い" }, { yomi: "つよまる", word: "強まる" }, { yomi: "つよめる", word: "強める" }, { yomi: "しいる", word: "強いる" }, { yomi: "べんきょう", word: "勉強" },
+      { yomi: "きょう", word: "教" }, { yomi: "おしえる", word: "教える" }, { yomi: "おそわる", word: "教わる" }, { yomi: "きょうしつ", word: "教室" },
+      { yomi: "きん", word: "近" }, { yomi: "ちかい", word: "近い" }, { yomi: "きんじょ", word: "近所" },
+      { yomi: "けい", word: "兄" }, { yomi: "きょう", word: "兄" }, { yomi: "あに", word: "兄" }, { yomi: "おにいさん", word: "お兄さん" }, { yomi: "きょうだい", word: "兄弟" },
+      { yomi: "けい", word: "形" }, { yomi: "ぎょう", word: "形" }, { yomi: "かた", word: "形" }, { yomi: "かたち", word: "形" },
+      { yomi: "けい", word: "計" }, { yomi: "はかる", word: "計る" }, { yomi: "はからう", word: "計らう" }, { yomi: "とけい", word: "時計" }, { yomi: "けいさん", word: "計算" },
+      { yomi: "げん", word: "元" }, { yomi: "がん", word: "元" }, { yomi: "もと", word: "元" },
+      { yomi: "げん", word: "言" }, { yomi: "ごん", word: "言" }, { yomi: "いう", word: "言う" }, { yomi: "こと", word: "言" }, { yomi: "ことば", word: "言葉" },
+      { yomi: "げん", word: "原" }, { yomi: "はら", word: "原" }, { yomi: "のはら", word: "野原" },
+      { yomi: "こ", word: "戸" }, { yomi: "と", word: "戸" },
+      { yomi: "こ", word: "古" }, { yomi: "ふるい", word: "古い" }, { yomi: "ふるす", word: "古す" },
+      { yomi: "ご", word: "午" }, { yomi: "ごぜん", word: "午前" }, { yomi: "ごご", word: "午後" },
+      { yomi: "ご", word: "後" }, { yomi: "こう", word: "後" }, { yomi: "のち", word: "後" }, { yomi: "うしろ", word: "後ろ" }, { yomi: "あと", word: "後" }, { yomi: "おくれる", word: "後れる" }, { yomi: "さいご", word: "最後" },
+      { yomi: "ご", word: "語" }, { yomi: "かたる", word: "語る" }, { yomi: "かたらう", word: "語らう" }, { yomi: "こくご", word: "国語" },
+      { yomi: "こう", word: "工" }, { yomi: "く", word: "工" }, { yomi: "くふう", word: "工夫" }, { yomi: "ずこう", word: "図工" },
+      { yomi: "こう", word: "公" }, { yomi: "おおやけ", word: "公" }, { yomi: "こうえん", word: "公園" }, { yomi: "こうへい", word: "公平" },
+      { yomi: "こう", word: "広" }, { yomi: "ひろい", word: "広い" }, { yomi: "ひろまる", word: "広まる" }, { yomi: "ひろめる", word: "広める" }, { yomi: "ひろがる", word: "広がる" }, { yomi: "ひろげる", word: "広げる" },
+      { yomi: "こう", word: "交" }, { yomi: "まじわる", word: "交わる" }, { yomi: "まじえる", word: "交える" }, { yomi: "まじる", word: "交じる" }, { yomi: "まざる", word: "交ざる" }, { yomi: "まぜる", word: "交ぜる" }, { yomi: "かう", word: "交う" }, { yomi: "かわす", word: "交わす" }, { yomi: "こうつう", word: "交通" }, { yomi: "こうりゅう", word: "交流" },
+      { yomi: "こう", word: "光" }, { yomi: "ひかる", word: "光る" }, { yomi: "ひかり", word: "光" },
+      { yomi: "こう", word: "考" }, { yomi: "かんがえる", word: "考える" }, { yomi: "かんがえ", word: "考え" },
+      { yomi: "こう", word: "行" }, { yomi: "ぎょう", word: "行" }, { yomi: "あん", word: "行" }, { yomi: "いく", word: "行く" }, { yomi: "ゆく", word: "行く" }, { yomi: "おこなう", word: "行う" }, { yomi: "こうどう", word: "行動" }, { yomi: "ぎょうじ", word: "行事" },
+      { yomi: "こう", word: "高" }, { yomi: "たかい", word: "高い" }, { yomi: "たかまる", word: "高まる" }, { yomi: "たかめる", word: "高める" }, { yomi: "さいこう", word: "最高" },
+      { yomi: "こう", word: "黄" }, { yomi: "おう", word: "黄" }, { yomi: "き", word: "黄" }, { yomi: "こ", word: "黄" }, { yomi: "きいろ", word: "黄色" },
+      { yomi: "ごう", word: "合" }, { yomi: "がっ", word: "合" }, { yomi: "かっ", word: "合" }, { yomi: "あう", word: "合う" }, { yomi: "あわす", word: "合わす" }, { yomi: "あわせる", word: "合わせる" }, { yomi: "ごうけい", word: "合計" },
+      { yomi: "こく", word: "谷" }, { yomi: "たに", word: "谷" },
+      { yomi: "こく", word: "国" }, { yomi: "くに", word: "国" },
+      { yomi: "こく", word: "黒" }, { yomi: "くろ", word: "黒" }, { yomi: "くろい", word: "黒い" },
+      { yomi: "こん", word: "今" }, { yomi: "きん", word: "今" }, { yomi: "いま", word: "今" }, { yomi: "きょう", word: "今日" }, { yomi: "こんかい", word: "今回" },
+      { yomi: "さい", word: "才" }, { yomi: "さいのう", word: "才能" }, { yomi: "てんさい", word: "天才" },
+      { yomi: "さい", word: "細" }, { yomi: "ほそい", word: "細い" }, { yomi: "ほそる", word: "細る" }, { yomi: "こまかい", word: "細かい" }, { yomi: "こまか", word: "細か" },
+      { yomi: "さく", word: "作" }, { yomi: "さ", word: "作" }, { yomi: "つくる", word: "作る" }, { yomi: "さくひん", word: "作品" }, { yomi: "さくせん", word: "作戦" },
+      { yomi: "さん", word: "算" }, { yomi: "さんすう", word: "算数" },
+      { yomi: "し", word: "止" }, { yomi: "とまる", word: "止まる" }, { yomi: "とめる", word: "止める" }, { yomi: "ちゅうし", word: "中止" },
+      { yomi: "し", word: "市" }, { yomi: "いち", word: "市" }, { yomi: "いちば", word: "市場" },
+      { yomi: "し", word: "矢" }, { yomi: "や", word: "矢" },
+      { yomi: "し", word: "姉" }, { yomi: "あね", word: "姉" }, { yomi: "おねえさん", word: "お姉さん" },
+      { yomi: "し", word: "思" }, { yomi: "おもう", word: "思う" }, { yomi: "おもい", word: "思い" }, { yomi: "おもいで", word: "思い出" },
+      { yomi: "し", word: "紙" }, { yomi: "かみ", word: "紙" }, { yomi: "ようし", word: "用紙" },
+      { yomi: "じ", word: "寺" }, { yomi: "てら", word: "寺" },
+      { yomi: "じ", word: "自" }, { yomi: "し", word: "自" }, { yomi: "みずから", word: "自ら" }, { yomi: "じぶん", word: "自分" }, { yomi: "じゆう", word: "自由" }, { yomi: "しぜん", word: "自然" },
+      { yomi: "じ", word: "時" }, { yomi: "とき", word: "時" },
+      { yomi: "しつ", word: "室" }, { yomi: "むろ", word: "室" },
+      { yomi: "しゃ", word: "社" }, { yomi: "やしろ", word: "社" }, { yomi: "しゃかい", word: "社会" },
+      { yomi: "じゃく", word: "弱" }, { yomi: "よわい", word: "弱い" }, { yomi: "よわる", word: "弱る" }, { yomi: "よわまる", word: "弱まる" }, { yomi: "よわめる", word: "弱める" },
+      { yomi: "しゅ", word: "首" }, { yomi: "くび", word: "首" },
+      { yomi: "しゅう", word: "秋" }, { yomi: "あき", word: "秋" },
+      { yomi: "しゅう", word: "週" }, { yomi: "いっしゅうかん", word: "一週間" },
+      { yomi: "しゅん", word: "春" }, { yomi: "はる", word: "春" },
+      { yomi: "しょ", word: "書" }, { yomi: "かく", word: "書く" }, { yomi: "どくしょ", word: "読書" }, { yomi: "としょかん", word: "図書館" },
+      { yomi: "しょう", word: "少" }, { yomi: "すくない", word: "少ない" }, { yomi: "すこし", word: "少し" },
+      { yomi: "じょう", word: "場" }, { yomi: "ば", word: "場" }, { yomi: "ばしょ", word: "場所" }, { yomi: "ばめん", word: "場面" },
+      { yomi: "しょく", word: "色" }, { yomi: "しき", word: "色" }, { yomi: "いろ", word: "色" },
+      { yomi: "しょく", word: "食" }, { yomi: "じき", word: "食" }, { yomi: "くう", word: "食う" }, { yomi: "くらう", word: "食らう" }, { yomi: "たべる", word: "食べる" }, { yomi: "たべもの", word: "食べ物" }, { yomi: "きゅうしょく", word: "給食" },
+      { yomi: "しん", word: "心" }, { yomi: "こころ", word: "心" }, { yomi: "あんしん", word: "安心" }, { yomi: "しんぱい", word: "心配" },
+      { yomi: "しん", word: "新" }, { yomi: "あたらしい", word: "新しい" }, { yomi: "あらた", word: "新た" }, { yomi: "にい", word: "新" }, { yomi: "しんぶん", word: "新聞" },
+      { yomi: "しん", word: "親" }, { yomi: "おや", word: "親" }, { yomi: "したしい", word: "親しい" }, { yomi: "したしむ", word: "親しむ" }, { yomi: "しんせつ", word: "親切" },
+      { yomi: "ず", word: "図" }, { yomi: "と", word: "図" }, { yomi: "はかる", word: "図る" }, { yomi: "ちず", word: "地図" },
+      { yomi: "すう", word: "数" }, { yomi: "す", word: "数" }, { yomi: "かず", word: "数" }, { yomi: "かぞえる", word: "数える" },
+      { yomi: "せい", word: "西" }, { yomi: "さい", word: "西" }, { yomi: "にし", word: "西" },
+      { yomi: "せい", word: "声" }, { yomi: "しょう", word: "声" }, { yomi: "こえ", word: "声" }, { yomi: "こわ", word: "声" },
+      { yomi: "せい", word: "星" }, { yomi: "しょう", word: "星" }, { yomi: "ほし", word: "星" },
+      { yomi: "せい", word: "晴" }, { yomi: "はれる", word: "晴れる" }, { yomi: "はらす", word: "晴らす" }, { yomi: "はれ", word: "晴れ" },
+      { yomi: "せつ", word: "切" }, { yomi: "さい", word: "切" }, { yomi: "きる", word: "切る" }, { yomi: "きれる", word: "切れる" },
+      { yomi: "せつ", word: "雪" }, { yomi: "ゆき", word: "雪" },
+      { yomi: "せん", word: "船" }, { yomi: "ふね", word: "船" }, { yomi: "ふな", word: "船" },
+      { yomi: "せん", word: "線" },
+      { yomi: "ぜん", word: "前" }, { yomi: "まえ", word: "前" },
+      { yomi: "そ", word: "組" }, { yomi: "くむ", word: "組む" }, { yomi: "くみ", word: "組" },
+      { yomi: "そう", word: "走" }, { yomi: "はしる", word: "走る" },
+      { yomi: "た", word: "多" }, { yomi: "おおい", word: "多い" },
+      { yomi: "たい", word: "太" }, { yomi: "た", word: "太" }, { yomi: "ふとい", word: "太い" }, { yomi: "ふとる", word: "太る" }, { yomi: "たいよう", word: "太陽" },
+      { yomi: "たい", word: "体" }, { yomi: "てい", word: "体" }, { yomi: "からだ", word: "体" }, { yomi: "たいいく", word: "体育" }, { yomi: "たいけん", word: "体験" },
+      { yomi: "だい", word: "台" }, { yomi: "たい", word: "台" },
+      { yomi: "ち", word: "地" }, { yomi: "じ", word: "地" }, { yomi: "ちきゅう", word: "地球" },
+      { yomi: "ち", word: "池" }, { yomi: "いけ", word: "池" },
+      { yomi: "ち", word: "知" }, { yomi: "しる", word: "知る" }, { yomi: "ちえ", word: "知恵" },
+      { yomi: "ちゃ", word: "茶" }, { yomi: "さ", word: "茶" }, { yomi: "おちゃ", word: "お茶" }, { yomi: "ちゃいろ", word: "茶色" },
+      { yomi: "ちゅう", word: "昼" }, { yomi: "ひる", word: "昼" }, { yomi: "ひるやすみ", word: "昼休み" },
+      { yomi: "ちょう", word: "長" }, { yomi: "ながい", word: "長い" }, { yomi: "せいちょう", word: "成長" },
+      { yomi: "ちょう", word: "鳥" }, { yomi: "とり", word: "鳥" }, { yomi: "ことり", word: "小鳥" },
+      { yomi: "ちょう", word: "朝" }, { yomi: "あさ", word: "朝" }, { yomi: "あさごはん", word: "朝ごはん" },
+      { yomi: "ちょく", word: "直" }, { yomi: "じき", word: "直" }, { yomi: "ただちに", word: "直ちに" }, { yomi: "なおす", word: "直す" }, { yomi: "なおる", word: "直る" }, { yomi: "しょうじき", word: "正直" }, { yomi: "ちょくせつ", word: "直接" },
+      { yomi: "つう", word: "通" }, { yomi: "つ", word: "通" }, { yomi: "とおる", word: "通る" }, { yomi: "とおす", word: "通す" }, { yomi: "かよう", word: "通う" },
+      { yomi: "てい", word: "弟" }, { yomi: "だい", word: "弟" }, { yomi: "で", word: "弟" }, { yomi: "おとうと", word: "弟" },
+      { yomi: "てん", word: "店" }, { yomi: "みせ", word: "店" },
+      { yomi: "てん", word: "点" }, { yomi: "てんすう", word: "点数" },
+      { yomi: "でん", word: "電" },
+      { yomi: "とう", word: "刀" }, { yomi: "かたな", word: "刀" },
+      { yomi: "とう", word: "冬" }, { yomi: "ふゆ", word: "冬" }, { yomi: "ふゆやすみ", word: "冬休み" },
+      { yomi: "とう", word: "当" }, { yomi: "あたる", word: "当たる" }, { yomi: "あてる", word: "当てる" }, { yomi: "ほんとう", word: "本当" },
+      { yomi: "とう", word: "東" }, { yomi: "ひがし", word: "東" },
+      { yomi: "とう", word: "答" }, { yomi: "こたえる", word: "答える" }, { yomi: "こたえ", word: "答え" },
+      { yomi: "とう", word: "頭" }, { yomi: "ず", word: "頭" }, { yomi: "と", word: "頭" }, { yomi: "あたま", word: "頭" }, { yomi: "かしら", word: "頭" },
+      { yomi: "どう", word: "同" }, { yomi: "おなじ", word: "同じ" },
+      { yomi: "どう", word: "道" }, { yomi: "とう", word: "道" }, { yomi: "みち", word: "道" }, { yomi: "どうぐ", word: "道具" },
+      { yomi: "どく", word: "読" }, { yomi: "とく", word: "読" }, { yomi: "とう", word: "読" }, { yomi: "よむ", word: "読む" }, { yomi: "おんどく", word: "音読" },
+      { yomi: "ない", word: "内" }, { yomi: "だい", word: "内" }, { yomi: "うち", word: "内" }, { yomi: "ないよう", word: "内容" },
+      { yomi: "なん", word: "南" }, { yomi: "な", word: "南" }, { yomi: "みなみ", word: "南" },
+      { yomi: "にく", word: "肉" },
+      { yomi: "ば", word: "馬" }, { yomi: "うま", word: "馬" }, { yomi: "ま", word: "馬" },
+      { yomi: "ばい", word: "売" }, { yomi: "うる", word: "売る" }, { yomi: "うれる", word: "売れる" },
+      { yomi: "ばい", word: "買" }, { yomi: "かう", word: "買う" }, { yomi: "かいもの", word: "買い物" },
+      { yomi: "ばく", word: "麦" }, { yomi: "むぎ", word: "麦" },
+      { yomi: "はん", word: "半" }, { yomi: "なかば", word: "半ば" }, { yomi: "はんぶん", word: "半分" },
+      { yomi: "ばん", word: "番" }, { yomi: "じゅんばん", word: "順番" },
+      { yomi: "ふ", word: "父" }, { yomi: "ちち", word: "父" }, { yomi: "おとうさん", word: "お父さん" },
+      { yomi: "ふう", word: "風" }, { yomi: "ふ", word: "風" }, { yomi: "かぜ", word: "風" }, { yomi: "かざ", word: "風" },
+      { yomi: "ぶん", word: "分" }, { yomi: "ふん", word: "分" }, { yomi: "ぶ", word: "分" }, { yomi: "わける", word: "分ける" }, { yomi: "わかれる", word: "分かれる" }, { yomi: "わかる", word: "分かる" }, { yomi: "わかつ", word: "分かつ" },
+      { yomi: "ぶん", word: "聞" }, { yomi: "もん", word: "聞" }, { yomi: "きく", word: "聞く" }, { yomi: "きこえる", word: "聞こえる" },
+      { yomi: "べい", word: "米" }, { yomi: "まい", word: "米" }, { yomi: "こめ", word: "米" },
+      { yomi: "ほ", word: "歩" }, { yomi: "ぶ", word: "歩" }, { yomi: "ふ", word: "歩" }, { yomi: "あるく", word: "歩く" }, { yomi: "あゆむ", word: "歩む" }, { yomi: "さんぽ", word: "散歩" },
+      { yomi: "ぼ", word: "母" }, { yomi: "はは", word: "母" }, { yomi: "おかあさん", word: "お母さん" },
+      { yomi: "ほう", word: "方" }, { yomi: "かた", word: "方" }, { yomi: "ほうほう", word: "方法" },
+      { yomi: "ほく", word: "北" }, { yomi: "きた", word: "北" },
+      { yomi: "まい", word: "毎" },
+      { yomi: "まい", word: "妹" }, { yomi: "いもうと", word: "妹" },
+      { yomi: "まん", word: "万" }, { yomi: "ばん", word: "万" },
+      { yomi: "めい", word: "明" }, { yomi: "みょう", word: "明" }, { yomi: "あかり", word: "明かり" }, { yomi: "あかるい", word: "明るい" }, { yomi: "あかるむ", word: "明るむ" }, { yomi: "あからむ", word: "明らむ" }, { yomi: "あきらか", word: "明らか" }, { yomi: "あける", word: "明ける" }, { yomi: "あく", word: "明く" }, { yomi: "あくる", word: "明くる" }, { yomi: "あかす", word: "明かす" }, { yomi: "あした", word: "明日" }, { yomi: "せつめい", word: "説明" },
+      { yomi: "めい", word: "鳴" }, { yomi: "なく", word: "鳴く" }, { yomi: "なる", word: "鳴る" }, { yomi: "ならす", word: "鳴らす" },
+      { yomi: "もう", word: "毛" }, { yomi: "け", word: "毛" },
+      { yomi: "もん", word: "門" }, { yomi: "かど", word: "門" },
+      { yomi: "や", word: "夜" }, { yomi: "よ", word: "夜" }, { yomi: "よる", word: "夜" }, { yomi: "よなか", word: "夜中" },
+      { yomi: "や", word: "野" }, { yomi: "の", word: "野" }, { yomi: "やさい", word: "野菜" },
+      { yomi: "ゆう", word: "友" }, { yomi: "とも", word: "友" }, { yomi: "ともだち", word: "友だち" }, { yomi: "ゆうじん", word: "友人" }, { yomi: "ゆうじょう", word: "友情" },
+      { yomi: "よう", word: "用" }, { yomi: "もちいる", word: "用いる" }, { yomi: "ようい", word: "用意" },
+      { yomi: "よう", word: "曜" },
+      { yomi: "らい", word: "来" }, { yomi: "くる", word: "来る" }, { yomi: "きたる", word: "来る" }, { yomi: "きたす", word: "来す" }, { yomi: "みらい", word: "未来" }, { yomi: "らいねん", word: "来年" },
+      { yomi: "り", word: "里" }, { yomi: "さと", word: "里" },
+      { yomi: "り", word: "理" }, { yomi: "りゆう", word: "理由" },
+      { yomi: "わ", word: "話" }, { yomi: "はなす", word: "話す" }, { yomi: "はなし", word: "話" },
 
-      // 6年教科書（東京書籍『新編 新しい国語 六』）新出漢字・重要語彙
-      { yomi: "まど", word: "窓", g: 6 }, { yomi: "せんげん", word: "宣言", g: 6 }, { yomi: "うか", word: "羽化", g: 6 },
-      { yomi: "おさない", word: "幼い", g: 6 }, { yomi: "へんかく", word: "変革", g: 6 },
-      { yomi: "うら", word: "裏", g: 6 }, { yomi: "ならぶ", word: "並ぶ", g: 6 }, { yomi: "しかい", word: "視界", g: 6 },
-      { yomi: "いたい", word: "痛い", g: 6 }, { yomi: "しょうこうぐち", word: "昇降口", g: 6 },
-      { yomi: "けいえん", word: "敬遠", g: 6 }, { yomi: "てき", word: "敵", g: 6 },
-      { yomi: "わすれる", word: "忘れる", g: 6 }, { yomi: "こきゅう", word: "呼吸", g: 6 }, { yomi: "むね", word: "胸", g: 6 },
-      { yomi: "すがた", word: "姿", g: 6 }, { yomi: "とじる", word: "閉じる", g: 6 }, { yomi: "ろうどく", word: "朗読", g: 6 },
-      { yomi: "ちいき", word: "地域", g: 6 }, { yomi: "きょうど", word: "郷土", g: 6 },
-      { yomi: "てんじ", word: "展示", g: 6 }, { yomi: "えいが", word: "映画", g: 6 },
-      { yomi: "てんらんかい", word: "展覧会", g: 6 }, { yomi: "ことなる", word: "異なる", g: 6 },
-      { yomi: "どうすじ", word: "道筋", g: 6 }, { yomi: "かんたん", word: "簡単", g: 6 },
-      { yomi: "りんじ", word: "臨時", g: 6 }, { yomi: "うちゅう", word: "宇宙", g: 6 }, { yomi: "いよく", word: "意欲", g: 6 },
-      { yomi: "こくもつ", word: "穀物", g: 6 }, { yomi: "じゅくご", word: "熟語", g: 6 },
-      { yomi: "けいさつ", word: "警察", g: 6 }, { yomi: "かめい", word: "加盟", g: 6 }, { yomi: "ちんぎん", word: "賃金", g: 6 },
-      { yomi: "ぎろん", word: "議論", g: 6 }, { yomi: "だんらく", word: "段落", g: 6 },
-      { yomi: "いせき", word: "遺跡", g: 6 }, { yomi: "ほにゅうるい", word: "ほ乳類", g: 6 },
-      { yomi: "じゅもく", word: "樹木", g: 6 }, { yomi: "ちょうこく", word: "彫刻", g: 6 },
-      { yomi: "しゅうきょう", word: "宗教", g: 6 }, { yomi: "むじんぞう", word: "無尽蔵", g: 6 },
-      { yomi: "おんけい", word: "恩恵", g: 6 }, { yomi: "すいてい", word: "推定", g: 6 },
-      { yomi: "そんぞく", word: "存続", g: 6 }, { yomi: "きょうきゅう", word: "供給", g: 6 },
-      { yomi: "せいたいけい", word: "生態系", g: 6 }, { yomi: "くらす", word: "暮らす", g: 6 },
-      { yomi: "あやまる", word: "誤る", g: 6 }, { yomi: "きずつける", word: "傷つける", g: 6 }, { yomi: "きびしい", word: "厳しい", g: 6 },
-      { yomi: "きき", word: "危機", g: 6 }, { yomi: "たいさく", word: "対策", g: 6 },
-      { yomi: "わたし", word: "私", g: 6 }, { yomi: "たんじょうび", word: "誕生日", g: 6 },
-      { yomi: "さとう", word: "砂糖", g: 6 }, { yomi: "つくえ", word: "机", g: 6 },
-      { yomi: "われる", word: "割れる", g: 6 }, { yomi: "たまご", word: "卵", g: 6 }, { yomi: "あらう", word: "洗う", g: 6 },
-      { yomi: "だんろ", word: "暖炉", g: 6 }, { yomi: "わかい", word: "若い", g: 6 },
-      { yomi: "うずまく", word: "うず巻く", g: 6 }, { yomi: "いいわけ", word: "言い訳", g: 6 },
-      { yomi: "せなか", word: "背中", g: 6 }, { yomi: "かたすみ", word: "片すみ", g: 6 },
-      { yomi: "しりょう", word: "資料", g: 6 }, { yomi: "せいい", word: "誠意", g: 6 },
-      { yomi: "かんせん", word: "感染", g: 6 }, { yomi: "しょうがい", word: "障害", g: 6 },
-      { yomi: "はげしい", word: "激しい", g: 6 }, { yomi: "うたがう", word: "疑う", g: 6 }, { yomi: "かち", word: "価値", g: 6 },
-      { yomi: "はいく", word: "俳句", g: 6 }, { yomi: "さがす", word: "探す", g: 6 },
-      { yomi: "ぎだい", word: "議題", g: 6 }, { yomi: "とどける", word: "届ける", g: 6 }, { yomi: "そう", word: "沿う", g: 6 },
-      { yomi: "かぶ", word: "株", g: 6 }, { yomi: "かんばん", word: "看板", g: 6 }, { yomi: "ざせき", word: "座席", g: 6 },
-      { yomi: "もりあがる", word: "盛り上がる", g: 6 }, { yomi: "せんもん", word: "専門", g: 6 },
-      { yomi: "もけい", word: "模型", g: 6 }, { yomi: "じゅんすい", word: "純粋", g: 6 }, { yomi: "てんきん", word: "転勤", g: 6 },
-      { yomi: "しお", word: "潮", g: 6 }, { yomi: "ほね", word: "骨", g: 6 },
-      { yomi: "ごういん", word: "強引", g: 6 }, { yomi: "さいばい", word: "栽培", g: 6 },
-      { yomi: "せっちゃくざい", word: "接着剤", g: 6 }, { yomi: "たな", word: "棚", g: 6 },
-      { yomi: "あな", word: "穴", g: 6 }, { yomi: "ぼう", word: "棒", g: 6 },
-      { yomi: "ちそう", word: "地層", g: 6 }, { yomi: "こうふん", word: "興奮", g: 6 },
-      { yomi: "せんとう", word: "銭湯", g: 6 }, { yomi: "えんき", word: "延期", g: 6 },
-      { yomi: "てっこつ", word: "鉄骨", g: 6 }, { yomi: "ひはん", word: "批判", g: 6 }, { yomi: "そうさ", word: "操作", g: 6 },
-      { yomi: "かいしゅう", word: "回収", g: 6 }, { yomi: "こんなん", word: "困難", g: 6 },
-      { yomi: "ほうりつ", word: "法律", g: 6 }, { yomi: "しげん", word: "資源", g: 6 },
-      { yomi: "すてる", word: "捨てる", g: 6 }, { yomi: "したがう", word: "従う", g: 6 },
-      { yomi: "しようずみ", word: "使用済み", g: 6 }, { yomi: "ちょさくけん", word: "著作権", g: 6 },
-      { yomi: "いっさつ", word: "一冊", g: 6 }, { yomi: "しゅるい", word: "種類", g: 6 }
+      // 3年配当漢字（全200字・音訓・熟語）
+      { yomi: "あく", word: "悪" }, { yomi: "お", word: "悪" }, { yomi: "わるい", word: "悪い" },
+      { yomi: "あん", word: "安" }, { yomi: "やすい", word: "安い" }, { yomi: "あんぜん", word: "安全" },
+      { yomi: "あん", word: "暗" }, { yomi: "くらい", word: "暗い" },
+      { yomi: "い", word: "医" }, { yomi: "いしゃ", word: "医者" },
+      { yomi: "い", word: "委" }, { yomi: "ゆだねる", word: "委ねる" }, { yomi: "いいん", word: "委員" },
+      { yomi: "い", word: "意" }, { yomi: "いけん", word: "意見" }, { yomi: "いみ", word: "意味" }, { yomi: "ちゅうい", word: "注意" },
+      { yomi: "いく", word: "育" }, { yomi: "そだつ", word: "育つ" }, { yomi: "そだてる", word: "育てる" }, { yomi: "はぐくむ", word: "育む" }, { yomi: "たいいく", word: "体育" },
+      { yomi: "いん", word: "員" }, { yomi: "ぜんいん", word: "全員" },
+      { yomi: "いん", word: "院" }, { yomi: "びょういん", word: "病院" },
+      { yomi: "いん", word: "飲" }, { yomi: "のむ", word: "飲む" },
+      { yomi: "うん", word: "運" }, { yomi: "はこぶ", word: "運ぶ" }, { yomi: "うんどう", word: "運動" },
+      { yomi: "えい", word: "泳" }, { yomi: "およぐ", word: "泳ぐ" },
+      { yomi: "えき", word: "駅" },
+      { yomi: "おう", word: "央" }, { yomi: "ちゅうおう", word: "中央" },
+      { yomi: "おう", word: "横" }, { yomi: "よこ", word: "横" },
+      { yomi: "おく", word: "屋" }, { yomi: "や", word: "屋" },
+      { yomi: "おん", word: "温" }, { yomi: "あたたか", word: "温か" }, { yomi: "あたたかい", word: "温かい" }, { yomi: "あたたまる", word: "温まる" }, { yomi: "あたためる", word: "温める" }, { yomi: "おんど", word: "温度" },
+      { yomi: "か", word: "化" }, { yomi: "け", word: "化" }, { yomi: "ばける", word: "化ける" }, { yomi: "ばかす", word: "化かす" }, { yomi: "へんか", word: "変化" }, { yomi: "ぶんか", word: "文化" },
+      { yomi: "か", word: "荷" }, { yomi: "に", word: "荷" }, { yomi: "にもつ", word: "荷物" },
+      { yomi: "かい", word: "界" }, { yomi: "せかい", word: "世界" },
+      { yomi: "かい", word: "開" }, { yomi: "ひらく", word: "開く" }, { yomi: "ひらける", word: "開ける" }, { yomi: "あく", word: "開く" }, { yomi: "あける", word: "開ける" },
+      { yomi: "かい", word: "階" },
+      { yomi: "かん", word: "寒" }, { yomi: "さむい", word: "寒い" },
+      { yomi: "かん", word: "感" }, { yomi: "かんじる", word: "感じる" }, { yomi: "かんそう", word: "感想" }, { yomi: "かんどう", word: "感動" }, { yomi: "かんしゃ", word: "感謝" },
+      { yomi: "かん", word: "漢" },
+      { yomi: "かん", word: "館" }, { yomi: "やかた", word: "館" },
+      { yomi: "がん", word: "岸" }, { yomi: "きし", word: "岸" },
+      { yomi: "き", word: "起" }, { yomi: "おきる", word: "起きる" }, { yomi: "おこる", word: "起こる" }, { yomi: "おこす", word: "起こす" },
+      { yomi: "き", word: "期" }, { yomi: "ご", word: "期" }, { yomi: "きたい", word: "期待" },
+      { yomi: "きゃく", word: "客" }, { yomi: "かく", word: "客" },
+      { yomi: "きゅう", word: "究" }, { yomi: "きわめる", word: "究める" }, { yomi: "けんきゅう", word: "研究" },
+      { yomi: "きゅう", word: "急" }, { yomi: "いそぐ", word: "急ぐ" }, { yomi: "きゅうに", word: "急に" },
+      { yomi: "きゅう", word: "級" },
+      { yomi: "きゅう", word: "宮" }, { yomi: "ぐう", word: "宮" }, { yomi: "く", word: "宮" }, { yomi: "みや", word: "宮" },
+      { yomi: "きゅう", word: "球" }, { yomi: "たま", word: "球" },
+      { yomi: "きょ", word: "去" }, { yomi: "こ", word: "去" }, { yomi: "さる", word: "去る" }, { yomi: "かこ", word: "過去" },
+      { yomi: "きょう", word: "橋" }, { yomi: "はし", word: "橋" },
+      { yomi: "ぎょう", word: "業" }, { yomi: "ごう", word: "業" }, { yomi: "わざ", word: "業" }, { yomi: "じゅぎょう", word: "授業" }, { yomi: "さんぎょう", word: "産業" },
+      { yomi: "きょく", word: "曲" }, { yomi: "まがる", word: "曲がる" }, { yomi: "まげる", word: "曲げる" },
+      { yomi: "きょく", word: "局" }, { yomi: "けっきょく", word: "結局" },
+      { yomi: "ぎん", word: "銀" },
+      { yomi: "く", word: "区" }, { yomi: "くべつ", word: "区別" },
+      { yomi: "く", word: "苦" }, { yomi: "くるしい", word: "苦しい" }, { yomi: "くるしむ", word: "苦しむ" }, { yomi: "くるしめる", word: "苦しめる" }, { yomi: "にがい", word: "苦い" }, { yomi: "にがる", word: "苦る" }, { yomi: "くろう", word: "苦労" }, { yomi: "にがて", word: "苦手" },
+      { yomi: "ぐ", word: "具" }, { yomi: "ぐたい", word: "具体" }, { yomi: "ぐたいてき", word: "具体的" },
+      { yomi: "くん", word: "君" }, { yomi: "きみ", word: "君" },
+      { yomi: "けい", word: "係" }, { yomi: "かかる", word: "係る" }, { yomi: "かかり", word: "係" }, { yomi: "かんけい", word: "関係" },
+      { yomi: "けい", word: "軽" }, { yomi: "かるい", word: "軽い" }, { yomi: "かろやか", word: "軽やか" },
+      { yomi: "けつ", word: "血" }, { yomi: "ち", word: "血" },
+      { yomi: "けつ", word: "決" }, { yomi: "きめる", word: "決める" }, { yomi: "きまる", word: "決まる" }, { yomi: "けっして", word: "決して" },
+      { yomi: "けん", word: "研" }, { yomi: "とぐ", word: "研ぐ" },
+      { yomi: "けん", word: "県" },
+      { yomi: "こ", word: "庫" }, { yomi: "く", word: "庫" },
+      { yomi: "こ", word: "湖" }, { yomi: "みずうみ", word: "湖" },
+      { yomi: "こう", word: "向" }, { yomi: "むく", word: "向く" }, { yomi: "むける", word: "向ける" }, { yomi: "むかう", word: "向かう" }, { yomi: "むこう", word: "向こう" },
+      { yomi: "こう", word: "幸" }, { yomi: "さいわい", word: "幸い" }, { yomi: "さち", word: "幸" }, { yomi: "しあわせ", word: "幸せ" },
+      { yomi: "こう", word: "港" }, { yomi: "みなと", word: "港" },
+      { yomi: "ごう", word: "号" },
+      { yomi: "こん", word: "根" }, { yomi: "ね", word: "根" }, { yomi: "こんきょ", word: "根拠" },
+      { yomi: "さい", word: "祭" }, { yomi: "まつる", word: "祭る" }, { yomi: "まつり", word: "祭り" }, { yomi: "おまつり", word: "お祭り" },
+      { yomi: "さら", word: "皿" },
+      { yomi: "し", word: "仕" }, { yomi: "じ", word: "仕" }, { yomi: "つかえる", word: "仕える" }, { yomi: "しごと", word: "仕事" }, { yomi: "しかた", word: "仕方" },
+      { yomi: "し", word: "死" }, { yomi: "しぬ", word: "死ぬ" },
+      { yomi: "し", word: "使" }, { yomi: "つかう", word: "使う" },
+      { yomi: "し", word: "始" }, { yomi: "はじめる", word: "始める" }, { yomi: "はじまる", word: "始まる" },
+      { yomi: "し", word: "指" }, { yomi: "ゆび", word: "指" }, { yomi: "さす", word: "指す" }, { yomi: "してき", word: "指摘" },
+      { yomi: "し", word: "歯" }, { yomi: "は", word: "歯" },
+      { yomi: "し", word: "詩" },
+      { yomi: "じ", word: "次" }, { yomi: "し", word: "次" }, { yomi: "つぐ", word: "次ぐ" }, { yomi: "つぎ", word: "次" }, { yomi: "つぎに", word: "次に" },
+      { yomi: "じ", word: "事" }, { yomi: "ず", word: "事" }, { yomi: "こと", word: "事" }, { yomi: "だいじ", word: "大事" }, { yomi: "じじつ", word: "事実" },
+      { yomi: "じ", word: "持" }, { yomi: "もつ", word: "持つ" }, { yomi: "きもち", word: "気持ち" },
+      { yomi: "しき", word: "式" },
+      { yomi: "じつ", word: "実" }, { yomi: "み", word: "実" }, { yomi: "みのる", word: "実る" }, { yomi: "じっさい", word: "実際" },
+      { yomi: "しゃ", word: "写" }, { yomi: "うつす", word: "写す" }, { yomi: "うつる", word: "写る" }, { yomi: "しゃしん", word: "写真" },
+      { yomi: "しゃ", word: "者" }, { yomi: "もの", word: "者" },
+      { yomi: "しゅ", word: "主" }, { yomi: "す", word: "主" }, { yomi: "ぬし", word: "主" }, { yomi: "おも", word: "主" }, { yomi: "しゅちょう", word: "主張" },
+      { yomi: "しゅ", word: "守" }, { yomi: "す", word: "守" }, { yomi: "まもる", word: "守る" }, { yomi: "もり", word: "守" },
+      { yomi: "しゅ", word: "取" }, { yomi: "とる", word: "取る" },
+      { yomi: "しゅ", word: "酒" }, { yomi: "さけ", word: "酒" }, { yomi: "さか", word: "酒" },
+      { yomi: "じゅ", word: "受" }, { yomi: "うける", word: "受ける" }, { yomi: "うかる", word: "受かる" },
+      { yomi: "しゅう", word: "州" }, { yomi: "す", word: "州" },
+      { yomi: "しゅう", word: "拾" }, { yomi: "じゅう", word: "拾" }, { yomi: "ひろう", word: "拾う" },
+      { yomi: "しゅう", word: "終" }, { yomi: "おわる", word: "終わる" }, { yomi: "おえる", word: "終える" },
+      { yomi: "しゅう", word: "習" }, { yomi: "ならう", word: "習う" }, { yomi: "れんしゅう", word: "練習" }, { yomi: "がくしゅう", word: "学習" },
+      { yomi: "しゅう", word: "集" }, { yomi: "あつまる", word: "集まる" }, { yomi: "あつめる", word: "集める" }, { yomi: "つどう", word: "集う" },
+      { yomi: "じゅう", word: "住" }, { yomi: "すむ", word: "住む" }, { yomi: "すまう", word: "住まう" },
+      { yomi: "じゅう", word: "重" }, { yomi: "ちょう", word: "重" }, { yomi: "え", word: "重" }, { yomi: "おもい", word: "重い" }, { yomi: "かさねる", word: "重ねる" }, { yomi: "かさなる", word: "重なる" }, { yomi: "じゅうよう", word: "重要" },
+      { yomi: "しゅく", word: "宿" }, { yomi: "やど", word: "宿" }, { yomi: "やどる", word: "宿る" }, { yomi: "やどす", word: "宿す" },
+      { yomi: "しょ", word: "所" }, { yomi: "ところ", word: "所" },
+      { yomi: "しょ", word: "暑" }, { yomi: "あつい", word: "暑い" },
+      { yomi: "じょ", word: "助" }, { yomi: "たすける", word: "助ける" }, { yomi: "たすかる", word: "助かる" }, { yomi: "すける", word: "助ける" },
+      { yomi: "しょう", word: "昭" },
+      { yomi: "しょう", word: "消" }, { yomi: "きえる", word: "消える" }, { yomi: "けす", word: "消す" },
+      { yomi: "しょう", word: "商" }, { yomi: "あきなう", word: "商う" }, { yomi: "しょうばい", word: "商売" },
+      { yomi: "しょう", word: "章" },
+      { yomi: "しょう", word: "勝" }, { yomi: "かつ", word: "勝つ" }, { yomi: "まさる", word: "勝る" }, { yomi: "しょうり", word: "勝利" },
+      { yomi: "じょう", word: "乗" }, { yomi: "のる", word: "乗る" }, { yomi: "のせる", word: "乗せる" },
+      { yomi: "しょく", word: "植" }, { yomi: "うえる", word: "植える" }, { yomi: "うわる", word: "植わる" }, { yomi: "しょくぶつ", word: "植物" },
+      { yomi: "しん", word: "申" }, { yomi: "もうす", word: "申す" },
+      { yomi: "しん", word: "身" }, { yomi: "み", word: "身" },
+      { yomi: "しん", word: "神" }, { yomi: "じん", word: "神" }, { yomi: "かみ", word: "神" }, { yomi: "かん", word: "神" }, { yomi: "こう", word: "神" },
+      { yomi: "しん", word: "真" }, { yomi: "ま", word: "真" }, { yomi: "まじめ", word: "真面目" },
+      { yomi: "しん", word: "深" }, { yomi: "ふかい", word: "深い" }, { yomi: "ふかまる", word: "深まる" }, { yomi: "ふかめる", word: "深める" },
+      { yomi: "しん", word: "進" }, { yomi: "すすむ", word: "進む" }, { yomi: "すすめる", word: "進める" },
+      { yomi: "せい", word: "世" }, { yomi: "せ", word: "世" }, { yomi: "よ", word: "世" }, { yomi: "せわ", word: "世話" },
+      { yomi: "せい", word: "整" }, { yomi: "ととのえる", word: "整える" }, { yomi: "ととのう", word: "整う" }, { yomi: "せいり", word: "整理" },
+      { yomi: "せき", word: "昔" }, { yomi: "しゃく", word: "昔" }, { yomi: "むかし", word: "昔" },
+      { yomi: "ぜん", word: "全" }, { yomi: "まったく", word: "全く" }, { yomi: "すべて", word: "全て" }, { yomi: "ぜんぶ", word: "全部" },
+      { yomi: "そう", word: "相" }, { yomi: "しょう", word: "相" }, { yomi: "あい", word: "相" }, { yomi: "あいて", word: "相手" }, { yomi: "そうだん", word: "相談" },
+      { yomi: "そう", word: "送" }, { yomi: "おくる", word: "送る" },
+      { yomi: "そう", word: "想" }, { yomi: "そ", word: "想" },
+      { yomi: "そく", word: "息" }, { yomi: "いき", word: "息" },
+      { yomi: "そく", word: "速" }, { yomi: "はやい", word: "速い" }, { yomi: "はやめる", word: "速める" }, { yomi: "はやまる", word: "速まる" }, { yomi: "すみやか", word: "速やか" },
+      { yomi: "ぞく", word: "族" },
+      { yomi: "た", word: "他" }, { yomi: "ほか", word: "他" },
+      { yomi: "だ", word: "打" }, { yomi: "うつ", word: "打つ" },
+      { yomi: "たい", word: "対" }, { yomi: "つい", word: "対" }, { yomi: "はんたい", word: "反対" }, { yomi: "たいして", word: "対して" },
+      { yomi: "たい", word: "待" }, { yomi: "まつ", word: "待つ" },
+      { yomi: "だい", word: "代" }, { yomi: "たい", word: "代" }, { yomi: "かわる", word: "代わる" }, { yomi: "かえる", word: "代える" }, { yomi: "よ", word: "代" }, { yomi: "しろ", word: "代" }, { yomi: "じだい", word: "時代" },
+      { yomi: "だい", word: "第" }, { yomi: "だいいち", word: "第一" }, { yomi: "だいに", word: "第二" },
+      { yomi: "だい", word: "題" }, { yomi: "もんだい", word: "問題" }, { yomi: "わだい", word: "話題" },
+      { yomi: "たん", word: "炭" }, { yomi: "すみ", word: "炭" },
+      { yomi: "たん", word: "短" }, { yomi: "みじかい", word: "短い" },
+      { yomi: "だん", word: "談" },
+      { yomi: "ちゃく", word: "着" }, { yomi: "じゃく", word: "着" }, { yomi: "きる", word: "着る" }, { yomi: "きせる", word: "着せる" }, { yomi: "つく", word: "着く" }, { yomi: "つける", word: "着ける" },
+      { yomi: "ちゅう", word: "注" }, { yomi: "そそぐ", word: "注ぐ" },
+      { yomi: "ちゅう", word: "柱" }, { yomi: "はしら", word: "柱" },
+      { yomi: "ちょう", word: "丁" }, { yomi: "てい", word: "丁" }, { yomi: "ていねい", word: "丁寧" },
+      { yomi: "ちょう", word: "帳" },
+      { yomi: "ちょう", word: "調" }, { yomi: "しらべる", word: "調べる" }, { yomi: "ととのう", word: "調う" }, { yomi: "ととのえる", word: "調える" },
+      { yomi: "つい", word: "追" }, { yomi: "おう", word: "追う" },
+      { yomi: "てい", word: "定" }, { yomi: "じょう", word: "定" }, { yomi: "さだめる", word: "定める" }, { yomi: "さだまる", word: "定まる" }, { yomi: "さだか", word: "定か" },
+      { yomi: "てい", word: "庭" }, { yomi: "にわ", word: "庭" },
+      { yomi: "てき", word: "笛" }, { yomi: "ふえ", word: "笛" },
+      { yomi: "てつ", word: "鉄" },
+      { yomi: "てん", word: "転" }, { yomi: "ころがる", word: "転がる" }, { yomi: "ころげる", word: "転げる" }, { yomi: "ころがす", word: "転がす" }, { yomi: "ころぶ", word: "転ぶ" },
+      { yomi: "と", word: "都" }, { yomi: "つ", word: "都" }, { yomi: "みやこ", word: "都" },
+      { yomi: "ど", word: "度" }, { yomi: "と", word: "度" }, { yomi: "たく", word: "度" }, { yomi: "たび", word: "度" }, { yomi: "こんど", word: "今度" },
+      { yomi: "とう", word: "投" }, { yomi: "なげる", word: "投げる" },
+      { yomi: "とう", word: "豆" }, { yomi: "ず", word: "豆" }, { yomi: "まめ", word: "豆" }, { yomi: "だいず", word: "大豆" },
+      { yomi: "とう", word: "島" }, { yomi: "しま", word: "島" },
+      { yomi: "とう", word: "湯" }, { yomi: "ゆ", word: "湯" },
+      { yomi: "とう", word: "登" }, { yomi: "と", word: "登" }, { yomi: "のぼる", word: "登る" },
+      { yomi: "とう", word: "等" }, { yomi: "ひとしい", word: "等しい" }, { yomi: "びょうどう", word: "平等" },
+      { yomi: "どう", word: "動" }, { yomi: "うごく", word: "動く" }, { yomi: "うごかす", word: "動かす" }, { yomi: "どうぶつ", word: "動物" },
+      { yomi: "どう", word: "童" }, { yomi: "わらべ", word: "童" },
+      { yomi: "のう", word: "農" },
+      { yomi: "は", word: "波" }, { yomi: "なみ", word: "波" },
+      { yomi: "はい", word: "配" }, { yomi: "くばる", word: "配る" },
+      { yomi: "ばい", word: "倍" },
+      { yomi: "はこ", word: "箱" },
+      { yomi: "はた", word: "畑" }, { yomi: "はたけ", word: "畑" },
+      { yomi: "はつ", word: "発" }, { yomi: "ほつ", word: "発" }, { yomi: "はっぴょう", word: "発表" },
+      { yomi: "はん", word: "反" }, { yomi: "ほん", word: "反" }, { yomi: "たん", word: "反" }, { yomi: "そる", word: "反る" }, { yomi: "そらす", word: "反らす" }, { yomi: "はんろん", word: "反論" },
+      { yomi: "はん", word: "坂" }, { yomi: "さか", word: "坂" },
+      { yomi: "はん", word: "板" }, { yomi: "ばん", word: "板" }, { yomi: "いた", word: "板" },
+      { yomi: "ひ", word: "皮" }, { yomi: "かわ", word: "皮" },
+      { yomi: "ひ", word: "悲" }, { yomi: "かなしい", word: "悲しい" }, { yomi: "かなしむ", word: "悲しむ" },
+      { yomi: "び", word: "美" }, { yomi: "うつくしい", word: "美しい" },
+      { yomi: "び", word: "鼻" }, { yomi: "はな", word: "鼻" },
+      { yomi: "ひつ", word: "筆" }, { yomi: "ふで", word: "筆" }, { yomi: "えんぴつ", word: "えん筆" },
+      { yomi: "ひょう", word: "氷" }, { yomi: "こおり", word: "氷" }, { yomi: "ひ", word: "氷" },
+      { yomi: "ひょう", word: "表" }, { yomi: "おもて", word: "表" }, { yomi: "あらわす", word: "表す" }, { yomi: "あらわれる", word: "表れる" },
+      { yomi: "びょう", word: "秒" },
+      { yomi: "びょう", word: "病" }, { yomi: "へい", word: "病" }, { yomi: "やむ", word: "病む" }, { yomi: "やまい", word: "病" }, { yomi: "びょうき", word: "病気" },
+      { yomi: "ひん", word: "品" }, { yomi: "しな", word: "品" },
+      { yomi: "ふ", word: "負" }, { yomi: "まける", word: "負ける" }, { yomi: "まかす", word: "負かす" }, { yomi: "おう", word: "負う" },
+      { yomi: "ぶ", word: "部" },
+      { yomi: "ふく", word: "服" }, { yomi: "ようふく", word: "洋服" },
+      { yomi: "ふく", word: "福" },
+      { yomi: "ぶつ", word: "物" }, { yomi: "もつ", word: "物" }, { yomi: "もの", word: "物" }, { yomi: "ものがたり", word: "物語" },
+      { yomi: "へい", word: "平" }, { yomi: "びょう", word: "平" }, { yomi: "たいら", word: "平ら" }, { yomi: "ひら", word: "平" }, { yomi: "へいわ", word: "平和" },
+      { yomi: "へん", word: "返" }, { yomi: "かえす", word: "返す" }, { yomi: "かえる", word: "返る" }, { yomi: "へんじ", word: "返事" },
+      { yomi: "べん", word: "勉" },
+      { yomi: "ほう", word: "放" }, { yomi: "はなす", word: "放す" }, { yomi: "はなつ", word: "放つ" }, { yomi: "はなれる", word: "放れる" },
+      { yomi: "み", word: "味" }, { yomi: "あじ", word: "味" }, { yomi: "あじわう", word: "味わう" },
+      { yomi: "めい", word: "命" }, { yomi: "みょう", word: "命" }, { yomi: "いのち", word: "命" },
+      { yomi: "めん", word: "面" }, { yomi: "おも", word: "面" }, { yomi: "おもて", word: "面" }, { yomi: "つら", word: "面" }, { yomi: "おもしろい", word: "面白い" },
+      { yomi: "もん", word: "問" }, { yomi: "とう", word: "問" }, { yomi: "とい", word: "問い" }, { yomi: "とん", word: "問" },
+      { yomi: "やく", word: "役" }, { yomi: "えき", word: "役" }, { yomi: "やくにたつ", word: "役に立つ" }, { yomi: "やくわり", word: "役割" },
+      { yomi: "やく", word: "薬" }, { yomi: "くすり", word: "薬" },
+      { yomi: "ゆ", word: "由" }, { yomi: "ゆう", word: "由" }, { yomi: "ゆい", word: "由" }, { yomi: "よし", word: "由" },
+      { yomi: "ゆ", word: "油" }, { yomi: "あぶら", word: "油" },
+      { yomi: "ゆう", word: "有" }, { yomi: "う", word: "有" }, { yomi: "ある", word: "有る" },
+      { yomi: "ゆう", word: "遊" }, { yomi: "ゆ", word: "遊" }, { yomi: "あそぶ", word: "遊ぶ" }, { yomi: "あそび", word: "遊び" },
+      { yomi: "よ", word: "予" }, { yomi: "よそう", word: "予想" },
+      { yomi: "よう", word: "羊" }, { yomi: "ひつじ", word: "羊" },
+      { yomi: "よう", word: "洋" },
+      { yomi: "よう", word: "葉" }, { yomi: "は", word: "葉" },
+      { yomi: "よう", word: "陽" },
+      { yomi: "よう", word: "様" }, { yomi: "さま", word: "様" }, { yomi: "ようす", word: "様子" },
+      { yomi: "らく", word: "落" }, { yomi: "おちる", word: "落ちる" }, { yomi: "おとす", word: "落とす" },
+      { yomi: "りゅう", word: "流" }, { yomi: "る", word: "流" }, { yomi: "ながれる", word: "流れる" }, { yomi: "ながす", word: "流す" },
+      { yomi: "りょ", word: "旅" }, { yomi: "たび", word: "旅" }, { yomi: "りょこう", word: "旅行" },
+      { yomi: "りょう", word: "両" }, { yomi: "りょうほう", word: "両方" },
+      { yomi: "りょく", word: "緑" }, { yomi: "ろく", word: "緑" }, { yomi: "みどり", word: "緑" },
+      { yomi: "れい", word: "礼" }, { yomi: "らい", word: "礼" }, { yomi: "おれい", word: "お礼" },
+      { yomi: "れつ", word: "列" }, { yomi: "ぎょうれつ", word: "行列" },
+      { yomi: "れん", word: "練" }, { yomi: "ねる", word: "練る" },
+      { yomi: "ろ", word: "路" }, { yomi: "じ", word: "路" }, { yomi: "どうろ", word: "道路" },
+      { yomi: "わ", word: "和" }, { yomi: "お", word: "和" }, { yomi: "やわらぐ", word: "和らぐ" }, { yomi: "やわらげる", word: "和らげる" }, { yomi: "なごむ", word: "和む" }, { yomi: "なごやか", word: "和やか" },
+      { yomi: "とうげ", word: "峠" },
+
+      // 4年配当漢字（全202字・音訓・熟語）
+      { yomi: "あい", word: "愛" }, { yomi: "あいじょう", word: "愛情" },
+      { yomi: "あん", word: "案" }, { yomi: "ていあん", word: "提案" },
+      { yomi: "い", word: "以" }, { yomi: "いじょう", word: "以上" }, { yomi: "いがい", word: "以外" },
+      { yomi: "い", word: "衣" }, { yomi: "ころも", word: "衣" },
+      { yomi: "い", word: "位" }, { yomi: "くらい", word: "位" },
+      { yomi: "いばら", word: "茨" },
+      { yomi: "いん", word: "印" }, { yomi: "しるし", word: "印" }, { yomi: "いんしょう", word: "印象" },
+      { yomi: "えい", word: "英" }, { yomi: "えいご", word: "英語" },
+      { yomi: "えい", word: "栄" }, { yomi: "さかえる", word: "栄える" }, { yomi: "はえ", word: "栄え" }, { yomi: "はえる", word: "栄える" }, { yomi: "えいよう", word: "栄養" },
+      { yomi: "ひめ", word: "媛" },
+      { yomi: "えん", word: "塩" }, { yomi: "しお", word: "塩" },
+      { yomi: "おか", word: "岡" },
+      { yomi: "おく", word: "億" },
+      { yomi: "か", word: "加" }, { yomi: "くわえる", word: "加える" }, { yomi: "くわわる", word: "加わる" }, { yomi: "さんか", word: "参加" },
+      { yomi: "か", word: "果" }, { yomi: "はたす", word: "果たす" }, { yomi: "はてる", word: "果てる" }, { yomi: "はて", word: "果て" }, { yomi: "けっか", word: "結果" },
+      { yomi: "か", word: "貨" },
+      { yomi: "か", word: "課" }, { yomi: "かだい", word: "課題" },
+      { yomi: "が", word: "芽" }, { yomi: "め", word: "芽" },
+      { yomi: "が", word: "賀" },
+      { yomi: "かい", word: "改" }, { yomi: "あらためる", word: "改める" }, { yomi: "あらたまる", word: "改まる" },
+      { yomi: "かい", word: "械" }, { yomi: "きかい", word: "機械" },
+      { yomi: "がい", word: "害" }, { yomi: "がいちゅう", word: "害虫" },
+      { yomi: "がい", word: "街" }, { yomi: "かい", word: "街" }, { yomi: "まち", word: "街" },
+      { yomi: "かく", word: "各" }, { yomi: "おのおの", word: "各" },
+      { yomi: "かく", word: "覚" }, { yomi: "おぼえる", word: "覚える" }, { yomi: "さます", word: "覚ます" }, { yomi: "さめる", word: "覚める" },
+      { yomi: "かん", word: "完" }, { yomi: "かんせい", word: "完成" },
+      { yomi: "かん", word: "官" },
+      { yomi: "かん", word: "管" }, { yomi: "くだ", word: "管" },
+      { yomi: "かん", word: "関" }, { yomi: "せき", word: "関" }, { yomi: "かかわる", word: "関わる" },
+      { yomi: "かん", word: "観" }, { yomi: "かんさつ", word: "観察" },
+      { yomi: "がん", word: "願" }, { yomi: "ねがう", word: "願う" }, { yomi: "ねがい", word: "願い" },
+      { yomi: "き", word: "岐" },
+      { yomi: "き", word: "希" }, { yomi: "きぼう", word: "希望" },
+      { yomi: "き", word: "季" }, { yomi: "きせつ", word: "季節" },
+      { yomi: "き", word: "旗" }, { yomi: "はた", word: "旗" },
+      { yomi: "き", word: "器" }, { yomi: "うつわ", word: "器" }, { yomi: "がっき", word: "楽器" },
+      { yomi: "き", word: "機" }, { yomi: "はた", word: "機" }, { yomi: "きかい", word: "機会" },
+      { yomi: "ぎ", word: "議" },
+      { yomi: "きゅう", word: "求" }, { yomi: "もとめる", word: "求める" },
+      { yomi: "きゅう", word: "救" }, { yomi: "すくう", word: "救う" },
+      { yomi: "きゅう", word: "給" },
+      { yomi: "きょ", word: "挙" }, { yomi: "あげる", word: "挙げる" }, { yomi: "あがる", word: "挙がる" },
+      { yomi: "ぎょ", word: "漁" }, { yomi: "りょう", word: "漁" }, { yomi: "ぎょぎょう", word: "漁業" },
+      { yomi: "きょう", word: "共" }, { yomi: "とも", word: "共" }, { yomi: "きょうつう", word: "共通" }, { yomi: "きょうゆう", word: "共有" },
+      { yomi: "きょう", word: "協" },
+      { yomi: "きょう", word: "鏡" }, { yomi: "かがみ", word: "鏡" },
+      { yomi: "きょう", word: "競" }, { yomi: "けい", word: "競" }, { yomi: "きそう", word: "競う" }, { yomi: "せる", word: "競る" }, { yomi: "きょうぎ", word: "競技" },
+      { yomi: "きょく", word: "極" }, { yomi: "ごく", word: "極" }, { yomi: "きわめる", word: "極める" }, { yomi: "きわまる", word: "極まる" }, { yomi: "きわみ", word: "極み" }, { yomi: "せっきょくてき", word: "積極的" },
+      { yomi: "くま", word: "熊" },
+      { yomi: "くん", word: "訓" },
+      { yomi: "ぐん", word: "軍" },
+      { yomi: "ぐん", word: "郡" },
+      { yomi: "ぐん", word: "群" }, { yomi: "むれる", word: "群れる" }, { yomi: "むれ", word: "群れ" }, { yomi: "むら", word: "群" },
+      { yomi: "けい", word: "径" },
+      { yomi: "けい", word: "景" }, { yomi: "けしき", word: "景色" },
+      { yomi: "げい", word: "芸" },
+      { yomi: "けつ", word: "欠" }, { yomi: "かける", word: "欠ける" }, { yomi: "かく", word: "欠く" }, { yomi: "けってん", word: "欠点" },
+      { yomi: "けつ", word: "結" }, { yomi: "むすぶ", word: "結ぶ" }, { yomi: "ゆう", word: "結う" }, { yomi: "ゆわえる", word: "結わえる" }, { yomi: "けつろん", word: "結論" },
+      { yomi: "けん", word: "建" }, { yomi: "こん", word: "建" }, { yomi: "たてる", word: "建てる" }, { yomi: "たつ", word: "建つ" }, { yomi: "たてもの", word: "建物" },
+      { yomi: "けん", word: "健" }, { yomi: "すこやか", word: "健やか" }, { yomi: "けんこう", word: "健康" },
+      { yomi: "けん", word: "験" }, { yomi: "げん", word: "験" }, { yomi: "けいけん", word: "経験" }, { yomi: "じっけん", word: "実験" },
+      { yomi: "こ", word: "固" }, { yomi: "かためる", word: "固める" }, { yomi: "かたまる", word: "固まる" }, { yomi: "かたい", word: "固い" },
+      { yomi: "こう", word: "功" }, { yomi: "く", word: "功" }, { yomi: "せいこう", word: "成功" },
+      { yomi: "こう", word: "好" }, { yomi: "このむ", word: "好む" }, { yomi: "すく", word: "好く" },
+      { yomi: "こう", word: "香" }, { yomi: "きょう", word: "香" }, { yomi: "か", word: "香" }, { yomi: "かおり", word: "香り" }, { yomi: "かおる", word: "香る" },
+      { yomi: "こう", word: "候" }, { yomi: "そうろう", word: "候" },
+      { yomi: "こう", word: "康" },
+      { yomi: "さ", word: "佐" },
+      { yomi: "さ", word: "差" }, { yomi: "さす", word: "差す" },
+      { yomi: "さい", word: "菜" }, { yomi: "な", word: "菜" },
+      { yomi: "さい", word: "最" }, { yomi: "もっとも", word: "最も" },
+      { yomi: "さき", word: "埼" },
+      { yomi: "ざい", word: "材" }, { yomi: "ざいりょう", word: "材料" },
+      { yomi: "さき", word: "崎" },
+      { yomi: "さく", word: "昨" }, { yomi: "きのう", word: "昨日" },
+      { yomi: "さつ", word: "札" }, { yomi: "ふだ", word: "札" },
+      { yomi: "さつ", word: "刷" }, { yomi: "する", word: "刷る" }, { yomi: "いんさつ", word: "印刷" },
+      { yomi: "さつ", word: "察" },
+      { yomi: "さん", word: "参" }, { yomi: "まいる", word: "参る" },
+      { yomi: "さん", word: "産" }, { yomi: "うむ", word: "産む" }, { yomi: "うまれる", word: "産まれる" }, { yomi: "うぶ", word: "産" },
+      { yomi: "さん", word: "散" }, { yomi: "ちる", word: "散る" }, { yomi: "ちらす", word: "散らす" }, { yomi: "ちらかす", word: "散らかす" }, { yomi: "ちらかる", word: "散らかる" },
+      { yomi: "ざん", word: "残" }, { yomi: "のこる", word: "残る" }, { yomi: "のこす", word: "残す" },
+      { yomi: "し", word: "氏" }, { yomi: "うじ", word: "氏" },
+      { yomi: "し", word: "司" },
+      { yomi: "し", word: "試" }, { yomi: "こころみる", word: "試みる" }, { yomi: "ためす", word: "試す" },
+      { yomi: "じ", word: "児" }, { yomi: "に", word: "児" }, { yomi: "じどう", word: "児童" },
+      { yomi: "じ", word: "治" }, { yomi: "ち", word: "治" }, { yomi: "おさめる", word: "治める" }, { yomi: "おさまる", word: "治まる" }, { yomi: "なおる", word: "治る" }, { yomi: "なおす", word: "治す" },
+      { yomi: "じ", word: "滋" },
+      { yomi: "じ", word: "辞" }, { yomi: "やめる", word: "辞める" },
+      { yomi: "しつ", word: "失" }, { yomi: "うしなう", word: "失う" }, { yomi: "しっぱい", word: "失敗" },
+      { yomi: "しゃく", word: "借" }, { yomi: "かりる", word: "借りる" },
+      { yomi: "しゅ", word: "種" }, { yomi: "たね", word: "種" },
+      { yomi: "しゅう", word: "周" }, { yomi: "まわり", word: "周り" },
+      { yomi: "しゅく", word: "祝" }, { yomi: "しゅう", word: "祝" }, { yomi: "いわう", word: "祝う" },
+      { yomi: "じゅん", word: "順" },
+      { yomi: "しょ", word: "初" }, { yomi: "はじめ", word: "初め" }, { yomi: "はじめて", word: "初めて" }, { yomi: "はつ", word: "初" }, { yomi: "うい", word: "初" }, { yomi: "そめる", word: "初める" }, { yomi: "さいしょ", word: "最初" },
+      { yomi: "しょう", word: "松" }, { yomi: "まつ", word: "松" },
+      { yomi: "しょう", word: "笑" }, { yomi: "わらう", word: "笑う" }, { yomi: "えむ", word: "笑む" },
+      { yomi: "しょう", word: "唱" }, { yomi: "となえる", word: "唱える" },
+      { yomi: "しょう", word: "焼" }, { yomi: "やく", word: "焼く" }, { yomi: "やける", word: "焼ける" },
+      { yomi: "しょう", word: "照" }, { yomi: "てる", word: "照る" }, { yomi: "てらす", word: "照らす" }, { yomi: "てれる", word: "照れる" },
+      { yomi: "しょう", word: "賞" },
+      { yomi: "しん", word: "臣" }, { yomi: "じん", word: "臣" },
+      { yomi: "しん", word: "信" }, { yomi: "しんじる", word: "信じる" }, { yomi: "じしん", word: "自信" },
+      { yomi: "せい", word: "成" }, { yomi: "じょう", word: "成" }, { yomi: "なる", word: "成る" }, { yomi: "なす", word: "成す" }, { yomi: "さんせい", word: "賛成" },
+      { yomi: "せい", word: "省" }, { yomi: "しょう", word: "省" }, { yomi: "かえりみる", word: "省みる" }, { yomi: "はぶく", word: "省く" }, { yomi: "はんせい", word: "反省" },
+      { yomi: "せい", word: "清" }, { yomi: "しょう", word: "清" }, { yomi: "きよい", word: "清い" }, { yomi: "きよまる", word: "清まる" }, { yomi: "きよめる", word: "清める" },
+      { yomi: "せい", word: "静" }, { yomi: "じょう", word: "静" }, { yomi: "しず", word: "静" }, { yomi: "しずか", word: "静か" }, { yomi: "しずまる", word: "静まる" }, { yomi: "しずめる", word: "静める" },
+      { yomi: "せき", word: "席" },
+      { yomi: "せき", word: "積" }, { yomi: "つむ", word: "積む" }, { yomi: "つもる", word: "積もる" },
+      { yomi: "せつ", word: "折" }, { yomi: "おる", word: "折る" }, { yomi: "おり", word: "折" }, { yomi: "おれる", word: "折れる" },
+      { yomi: "せつ", word: "節" }, { yomi: "せち", word: "節" }, { yomi: "ふし", word: "節" },
+      { yomi: "せつ", word: "説" }, { yomi: "ぜい", word: "説" }, { yomi: "とく", word: "説く" }, { yomi: "せっとく", word: "説得" },
+      { yomi: "せん", word: "浅" }, { yomi: "あさい", word: "浅い" },
+      { yomi: "せん", word: "戦" }, { yomi: "いくさ", word: "戦" }, { yomi: "たたかう", word: "戦う" }, { yomi: "せんそう", word: "戦争" }, { yomi: "ちょうせん", word: "挑戦" },
+      { yomi: "せん", word: "選" }, { yomi: "えらぶ", word: "選ぶ" },
+      { yomi: "ぜん", word: "然" }, { yomi: "ねん", word: "然" },
+      { yomi: "そう", word: "争" }, { yomi: "あらそう", word: "争う" },
+      { yomi: "そう", word: "相" }, { yomi: "しょう", word: "相" }, { yomi: "あい", word: "相" },
+      { yomi: "そう", word: "倉" }, { yomi: "くら", word: "倉" },
+      { yomi: "そう", word: "想" }, { yomi: "そ", word: "想" },
+      { yomi: "ぞく", word: "続" }, { yomi: "つづく", word: "続く" }, { yomi: "つづける", word: "続ける" },
+      { yomi: "そつ", word: "卒" }, { yomi: "そつぎょう", word: "卒業" },
+      { yomi: "そん", word: "孫" }, { yomi: "まご", word: "孫" }, { yomi: "しそん", word: "子孫" },
+      { yomi: "たい", word: "帯" }, { yomi: "おびる", word: "帯びる" }, { yomi: "おび", word: "帯" },
+      { yomi: "たい", word: "隊" },
+      { yomi: "たつ", word: "達" }, { yomi: "ともだち", word: "友達" }, { yomi: "はったつ", word: "発達" },
+      { yomi: "たん", word: "単" },
+      { yomi: "ち", word: "置" }, { yomi: "おく", word: "置く" },
+      { yomi: "ちゅう", word: "仲" }, { yomi: "なか", word: "仲" }, { yomi: "なかよし", word: "仲良し" }, { yomi: "なかま", word: "仲間" },
+      { yomi: "ちゅう", word: "沖" }, { yomi: "おき", word: "沖" },
+      { yomi: "ちょう", word: "兆" }, { yomi: "きざす", word: "兆す" }, { yomi: "きざし", word: "兆し" },
+      { yomi: "てい", word: "低" }, { yomi: "ひくい", word: "低い" }, { yomi: "ひくめる", word: "低める" }, { yomi: "ひくまる", word: "低まる" },
+      { yomi: "てい", word: "底" }, { yomi: "そこ", word: "底" },
+      { yomi: "てき", word: "的" }, { yomi: "まと", word: "的" },
+      { yomi: "てん", word: "典" },
+      { yomi: "でん", word: "伝" }, { yomi: "つたわる", word: "伝わる" }, { yomi: "つたえる", word: "伝える" }, { yomi: "つたう", word: "伝う" }, { yomi: "でんとう", word: "伝統" },
+      { yomi: "と", word: "徒" },
+      { yomi: "ど", word: "努" }, { yomi: "つとめる", word: "努める" },
+      { yomi: "とう", word: "灯" }, { yomi: "ひ", word: "灯" },
+      { yomi: "どう", word: "働" }, { yomi: "はたらく", word: "働く" },
+      { yomi: "とく", word: "特" }, { yomi: "とくべつ", word: "特別" },
+      { yomi: "とく", word: "得" }, { yomi: "える", word: "得る" }, { yomi: "うる", word: "得る" }, { yomi: "とくい", word: "得意" }, { yomi: "なっとく", word: "納得" },
+      { yomi: "どく", word: "毒" },
+      { yomi: "ねつ", word: "熱" }, { yomi: "あつい", word: "熱い" },
+      { yomi: "ねん", word: "念" }, { yomi: "ざんねん", word: "残念" },
+      { yomi: "はい", word: "敗" }, { yomi: "やぶれる", word: "敗れる" },
+      { yomi: "ばい", word: "梅" }, { yomi: "うめ", word: "梅" },
+      { yomi: "はく", word: "博" }, { yomi: "ばく", word: "博" },
+      { yomi: "はん", word: "飯" }, { yomi: "めし", word: "飯" }, { yomi: "ごはん", word: "ご飯" },
+      { yomi: "ひ", word: "飛" }, { yomi: "とぶ", word: "飛ぶ" }, { yomi: "とばす", word: "飛ばす" },
+      { yomi: "ひつ", word: "必" }, { yomi: "かならず", word: "必ず" }, { yomi: "ひつよう", word: "必要" },
+      { yomi: "ひょう", word: "票" },
+      { yomi: "ひょう", word: "標" }, { yomi: "もくひょう", word: "目標" },
+      { yomi: "ふ", word: "不" }, { yomi: "ぶ", word: "不" }, { yomi: "ふあん", word: "不安" }, { yomi: "ふべん", word: "不便" },
+      { yomi: "ふ", word: "夫" }, { yomi: "ふう", word: "夫" }, { yomi: "おっと", word: "夫" },
+      { yomi: "ふ", word: "付" }, { yomi: "つける", word: "付ける" }, { yomi: "つく", word: "付く" },
+      { yomi: "ふ", word: "府" },
+      { yomi: "ふく", word: "副" },
+      { yomi: "ふん", word: "粉" }, { yomi: "こ", word: "粉" }, { yomi: "こな", word: "粉" },
+      { yomi: "へい", word: "兵" }, { yomi: "ひょう", word: "兵" },
+      { yomi: "べつ", word: "別" }, { yomi: "わかれる", word: "別れる" },
+      { yomi: "へん", word: "辺" }, { yomi: "あたり", word: "辺り" }, { yomi: "へ", word: "辺" },
+      { yomi: "へん", word: "変" }, { yomi: "かわる", word: "変わる" }, { yomi: "かえる", word: "変える" },
+      { yomi: "べん", word: "便" }, { yomi: "びん", word: "便" }, { yomi: "たより", word: "便り" }, { yomi: "べんり", word: "便利" },
+      { yomi: "ほう", word: "包" }, { yomi: "つつむ", word: "包む" },
+      { yomi: "ほう", word: "法" },
+      { yomi: "ぼう", word: "望" }, { yomi: "もう", word: "望" }, { yomi: "のぞむ", word: "望む" },
+      { yomi: "ぼく", word: "牧" }, { yomi: "まき", word: "牧" },
+      { yomi: "まつ", word: "末" }, { yomi: "ばつ", word: "末" }, { yomi: "すえ", word: "末" },
+      { yomi: "まん", word: "満" }, { yomi: "みちる", word: "満ちる" }, { yomi: "みたす", word: "満たす" }, { yomi: "まんぞく", word: "満足" },
+      { yomi: "み", word: "未" }, { yomi: "みらい", word: "未来" },
+      { yomi: "みゃく", word: "脈" },
+      { yomi: "みん", word: "民" }, { yomi: "たみ", word: "民" },
+      { yomi: "む", word: "無" }, { yomi: "ぶ", word: "無" }, { yomi: "ない", word: "無い" }, { yomi: "むり", word: "無理" },
+      { yomi: "やく", word: "約" }, { yomi: "やくそく", word: "約束" },
+      { yomi: "ゆう", word: "勇" }, { yomi: "いさむ", word: "勇む" }, { yomi: "ゆうき", word: "勇気" },
+      { yomi: "よう", word: "要" }, { yomi: "いる", word: "要る" }, { yomi: "かなめ", word: "要" },
+      { yomi: "よう", word: "養" }, { yomi: "やしなう", word: "養う" },
+      { yomi: "よく", word: "浴" }, { yomi: "あびる", word: "浴びる" }, { yomi: "あびせる", word: "浴びせる" },
+      { yomi: "り", word: "利" }, { yomi: "きく", word: "利く" }, { yomi: "りよう", word: "利用" },
+      { yomi: "りく", word: "陸" },
+      { yomi: "りょう", word: "良" }, { yomi: "よい", word: "良い" },
+      { yomi: "りょう", word: "料" }, { yomi: "りょうり", word: "料理" },
+      { yomi: "りょう", word: "量" }, { yomi: "はかる", word: "量る" },
+      { yomi: "りん", word: "輪" }, { yomi: "わ", word: "輪" },
+      { yomi: "るい", word: "類" }, { yomi: "しゅるい", word: "種類" },
+      { yomi: "れい", word: "令" },
+      { yomi: "れい", word: "冷" }, { yomi: "つめたい", word: "冷たい" }, { yomi: "ひえる", word: "冷える" }, { yomi: "ひや", word: "冷や" }, { yomi: "ひやす", word: "冷やす" }, { yomi: "ひやかす", word: "冷やかす" }, { yomi: "さめる", word: "冷める" }, { yomi: "さます", word: "冷ます" },
+      { yomi: "れい", word: "例" }, { yomi: "たとえる", word: "例える" }, { yomi: "たとえば", word: "例えば" }, { yomi: "ぐたいれい", word: "具体例" },
+      { yomi: "れん", word: "連" }, { yomi: "つらなる", word: "連なる" }, { yomi: "つらねる", word: "連ねる" }, { yomi: "つれる", word: "連れる" },
+      { yomi: "ろう", word: "老" }, { yomi: "おいる", word: "老いる" }, { yomi: "ふける", word: "老ける" },
+      { yomi: "ろう", word: "労" },
+      { yomi: "ろく", word: "録" },
+      { yomi: "たちば", word: "立場" },
+
+      // 5年配当漢字（全193字・音訓・熟語）
+      { yomi: "あつ", word: "圧" },
+      { yomi: "い", word: "囲" }, { yomi: "かこむ", word: "囲む" }, { yomi: "かこう", word: "囲う" },
+      { yomi: "い", word: "移" }, { yomi: "うつる", word: "移る" }, { yomi: "うつす", word: "移す" }, { yomi: "いどう", word: "移動" },
+      { yomi: "いん", word: "因" }, { yomi: "よる", word: "因る" }, { yomi: "げんいん", word: "原因" },
+      { yomi: "えい", word: "永" }, { yomi: "ながい", word: "永い" }, { yomi: "えいえん", word: "永遠" },
+      { yomi: "えい", word: "営" }, { yomi: "いとなむ", word: "営む" },
+      { yomi: "えい", word: "衛" }, { yomi: "えいせい", word: "衛生" },
+      { yomi: "えき", word: "易" }, { yomi: "い", word: "易" }, { yomi: "やさしい", word: "易しい" },
+      { yomi: "えき", word: "益" }, { yomi: "やく", word: "益" }, { yomi: "りえき", word: "利益" },
+      { yomi: "えき", word: "液" },
+      { yomi: "えん", word: "演" }, { yomi: "えんぎ", word: "演技" },
+      { yomi: "おう", word: "応" }, { yomi: "こたえる", word: "応える" }, { yomi: "おうえん", word: "応援" }, { yomi: "おうとう", word: "応答" },
+      { yomi: "おう", word: "往" }, { yomi: "おうふく", word: "往復" },
+      { yomi: "おう", word: "桜" }, { yomi: "さくら", word: "桜" },
+      { yomi: "か", word: "可" }, { yomi: "かのう", word: "可能" }, { yomi: "かのうせい", word: "可能性" },
+      { yomi: "か", word: "仮" }, { yomi: "け", word: "仮" }, { yomi: "かり", word: "仮" }, { yomi: "かてい", word: "仮定" },
+      { yomi: "か", word: "価" }, { yomi: "あたい", word: "価" }, { yomi: "かち", word: "価値" },
+      { yomi: "か", word: "河" }, { yomi: "かわ", word: "河" },
+      { yomi: "か", word: "過" }, { yomi: "すぎる", word: "過ぎる" }, { yomi: "すごす", word: "過ごす" }, { yomi: "あやまつ", word: "過つ" }, { yomi: "あやまち", word: "過ち" }, { yomi: "かげき", word: "過激" },
+      { yomi: "かい", word: "快" }, { yomi: "こころよい", word: "快い" }, { yomi: "かいてき", word: "快適" },
+      { yomi: "かい", word: "解" }, { yomi: "げ", word: "解" }, { yomi: "とく", word: "解く" }, { yomi: "とかす", word: "解かす" }, { yomi: "とける", word: "解ける" }, { yomi: "かいけつ", word: "解決" }, { yomi: "りかい", word: "理解" },
+      { yomi: "かく", word: "格" }, { yomi: "こう", word: "格" }, { yomi: "せいかく", word: "性格" },
+      { yomi: "かく", word: "確" }, { yomi: "たしか", word: "確か" }, { yomi: "たしかめる", word: "確かめる" }, { yomi: "かくにん", word: "確認" }, { yomi: "せいかく", word: "正確" },
+      { yomi: "がく", word: "額" }, { yomi: "ひたい", word: "額" },
+      { yomi: "かん", word: "刊" }, { yomi: "ちょうかん", word: "朝刊" },
+      { yomi: "かん", word: "幹" }, { yomi: "みき", word: "幹" },
+      { yomi: "かん", word: "慣" }, { yomi: "なれる", word: "慣れる" }, { yomi: "ならす", word: "慣らす" }, { yomi: "しゅうかん", word: "習慣" },
+      { yomi: "がん", word: "眼" }, { yomi: "げん", word: "眼" }, { yomi: "まなこ", word: "眼" },
+      { yomi: "き", word: "紀" }, { yomi: "きこうぶん", word: "紀行文" },
+      { yomi: "き", word: "基" }, { yomi: "もと", word: "基" }, { yomi: "もとい", word: "基" }, { yomi: "きほん", word: "基本" }, { yomi: "きじゅん", word: "基準" },
+      { yomi: "き", word: "寄" }, { yomi: "よる", word: "寄る" }, { yomi: "よせる", word: "寄せる" }, { yomi: "よりそう", word: "寄りそう" },
+      { yomi: "き", word: "規" }, { yomi: "きそく", word: "規則" },
+      { yomi: "き", word: "喜" }, { yomi: "よろこぶ", word: "喜ぶ" },
+      { yomi: "ぎ", word: "技" }, { yomi: "わざ", word: "技" }, { yomi: "ぎじゅつ", word: "技術" },
+      { yomi: "ぎ", word: "義" },
+      { yomi: "ぎゃく", word: "逆" }, { yomi: "さか", word: "逆" }, { yomi: "さからう", word: "逆らう" }, { yomi: "ぎゃくに", word: "逆に" }, { yomi: "ぎゃくせつ", word: "逆接" },
+      { yomi: "きゅう", word: "久" }, { yomi: "く", word: "久" }, { yomi: "ひさしい", word: "久しい" },
+      { yomi: "きゅう", word: "旧" },
+      { yomi: "きょ", word: "居" }, { yomi: "いる", word: "居る" },
+      { yomi: "きょ", word: "許" }, { yomi: "ゆるす", word: "許す" },
+      { yomi: "きょう", word: "境" }, { yomi: "けい", word: "境" }, { yomi: "さかい", word: "境" }, { yomi: "かんきょう", word: "環境" },
+      { yomi: "きん", word: "均" }, { yomi: "へいきん", word: "平均" },
+      { yomi: "きん", word: "禁" }, { yomi: "きんし", word: "禁止" },
+      { yomi: "く", word: "句" },
+      { yomi: "けい", word: "型" }, { yomi: "かた", word: "型" },
+      { yomi: "けい", word: "経" }, { yomi: "きょう", word: "経" }, { yomi: "へる", word: "経る" },
+      { yomi: "けつ", word: "潔" }, { yomi: "いさぎよい", word: "潔い" }, { yomi: "せいけつ", word: "清潔" },
+      { yomi: "けん", word: "件" }, { yomi: "じけん", word: "事件" },
+      { yomi: "けん", word: "険" }, { yomi: "けわしい", word: "険しい" }, { yomi: "きけん", word: "危険" },
+      { yomi: "けん", word: "検" },
+      { yomi: "けん", word: "絹" }, { yomi: "きぬ", word: "絹" },
+      { yomi: "げん", word: "限" }, { yomi: "かぎる", word: "限る" }, { yomi: "せいげん", word: "制限" },
+      { yomi: "げん", word: "現" }, { yomi: "あらわれる", word: "現れる" }, { yomi: "あらわす", word: "現す" }, { yomi: "ひょうげん", word: "表現" },
+      { yomi: "げん", word: "減" }, { yomi: "へる", word: "減る" }, { yomi: "へらす", word: "減らす" },
+      { yomi: "こ", word: "故" }, { yomi: "ゆえ", word: "故" }, { yomi: "じこ", word: "事故" },
+      { yomi: "こ", word: "個" }, { yomi: "こじん", word: "個人" }, { yomi: "いっこ", word: "一個" },
+      { yomi: "ご", word: "護" }, { yomi: "ほご", word: "保護" },
+      { yomi: "こう", word: "効" }, { yomi: "きく", word: "効く" }, { yomi: "こうか", word: "効果" },
+      { yomi: "こう", word: "厚" }, { yomi: "あつい", word: "厚い" },
+      { yomi: "こう", word: "耕" }, { yomi: "たがやす", word: "耕す" },
+      { yomi: "こう", word: "鉱" },
+      { yomi: "こう", word: "構" }, { yomi: "かまえる", word: "構える" }, { yomi: "かまう", word: "構う" }, { yomi: "こうせい", word: "構成" },
+      { yomi: "こう", word: "興" }, { yomi: "きょう", word: "興" }, { yomi: "おこる", word: "興る" }, { yomi: "おこす", word: "興す" }, { yomi: "こうふん", word: "興奮" },
+      { yomi: "こう", word: "講" },
+      { yomi: "こん", word: "混" }, { yomi: "まじる", word: "混じる" }, { yomi: "まざる", word: "混ざる" }, { yomi: "まぜる", word: "混ぜる" }, { yomi: "こむ", word: "込む" },
+      { yomi: "さ", word: "査" }, { yomi: "ちょうさ", word: "調査" },
+      { yomi: "さい", word: "再" }, { yomi: "さ", word: "再" }, { yomi: "ふたたび", word: "再び" },
+      { yomi: "さい", word: "災" }, { yomi: "わざわい", word: "災い" }, { yomi: "さいがい", word: "災害" },
+      { yomi: "さい", word: "妻" }, { yomi: "つま", word: "妻" },
+      { yomi: "さい", word: "採" }, { yomi: "とる", word: "採る" },
+      { yomi: "さい", word: "際" }, { yomi: "きわ", word: "際" },
+      { yomi: "ざい", word: "在" }, { yomi: "ある", word: "在る" }, { yomi: "げんざい", word: "現在" },
+      { yomi: "ざい", word: "財" }, { yomi: "さい", word: "財" },
+      { yomi: "ざい", word: "罪" }, { yomi: "つみ", word: "罪" },
+      { yomi: "さつ", word: "殺" }, { yomi: "さい", word: "殺" }, { yomi: "せつ", word: "殺" }, { yomi: "ころす", word: "殺す" },
+      { yomi: "ざつ", word: "雑" }, { yomi: "ぞう", word: "雑" }, { yomi: "ざつだん", word: "雑談" },
+      { yomi: "さん", word: "酸" }, { yomi: "すい", word: "酸" },
+      { yomi: "さん", word: "賛" },
+      { yomi: "し", word: "士" },
+      { yomi: "し", word: "支" }, { yomi: "ささえる", word: "支える" },
+      { yomi: "し", word: "史" }, { yomi: "れきし", word: "歴史" },
+      { yomi: "し", word: "志" }, { yomi: "こころざす", word: "志す" }, { yomi: "こころざし", word: "志" },
+      { yomi: "し", word: "枝" }, { yomi: "えだ", word: "枝" },
+      { yomi: "し", word: "師" },
+      { yomi: "し", word: "資" },
+      { yomi: "し", word: "飼" }, { yomi: "かう", word: "飼う" },
+      { yomi: "し", word: "示" }, { yomi: "じ", word: "示" }, { yomi: "しめす", word: "示す" },
+      { yomi: "じ", word: "似" }, { yomi: "にる", word: "似る" },
+      { yomi: "しき", word: "識" }, { yomi: "ちしき", word: "知識" }, { yomi: "いしき", word: "意識" },
+      { yomi: "しつ", word: "質" }, { yomi: "しち", word: "質" }, { yomi: "ち", word: "質" }, { yomi: "しつもん", word: "質問" },
+      { yomi: "しゃ", word: "舎" },
+      { yomi: "しゃ", word: "謝" }, { yomi: "あやまる", word: "謝る" },
+      { yomi: "じゅ", word: "授" }, { yomi: "さずける", word: "授ける" }, { yomi: "さずかる", word: "授かる" },
+      { yomi: "しゅう", word: "収" }, { yomi: "おさめる", word: "収める" }, { yomi: "おさまる", word: "収まる" },
+      { yomi: "しゅう", word: "修" }, { yomi: "しゅ", word: "修" }, { yomi: "おさめる", word: "修める" }, { yomi: "おさまる", word: "修まる" }, { yomi: "しゅうせい", word: "修正" },
+      { yomi: "じゅつ", word: "述" }, { yomi: "のべる", word: "述べる" },
+      { yomi: "じゅつ", word: "術" },
+      { yomi: "じゅん", word: "準" }, { yomi: "じゅんび", word: "準備" },
+      { yomi: "じょ", word: "序" }, { yomi: "じょろん", word: "序論" },
+      { yomi: "しょう", word: "招" }, { yomi: "まねく", word: "招く" }, { yomi: "しょうたい", word: "招待" },
+      { yomi: "しょう", word: "証" }, { yomi: "しょうこ", word: "証拠" },
+      { yomi: "しょう", word: "象" }, { yomi: "ぞう", word: "象" },
+      { yomi: "しょう", word: "賞" },
+      { yomi: "じょう", word: "条" }, { yomi: "じょうけん", word: "条件" },
+      { yomi: "じょう", word: "状" }, { yomi: "じょうきょう", word: "状況" },
+      { yomi: "じょう", word: "常" }, { yomi: "つね", word: "常" }, { yomi: "とこ", word: "常" }, { yomi: "つねに", word: "常に" }, { yomi: "ひじょう", word: "非常" },
+      { yomi: "じょう", word: "情" }, { yomi: "せい", word: "情" }, { yomi: "なさけ", word: "情け" }, { yomi: "じょうほう", word: "情報" }, { yomi: "しんじょう", word: "心情" },
+      { yomi: "しょく", word: "織" }, { yomi: "しき", word: "織" }, { yomi: "おる", word: "織る" }, { yomi: "おりもの", word: "織物" },
+      { yomi: "しょく", word: "職" }, { yomi: "しょくば", word: "職場" },
+      { yomi: "せい", word: "制" },
+      { yomi: "せい", word: "性" }, { yomi: "しょう", word: "性" },
+      { yomi: "せい", word: "政" }, { yomi: "しょう", word: "政" }, { yomi: "まつりごと", word: "政" }, { yomi: "せいじ", word: "政治" },
+      { yomi: "せい", word: "勢" }, { yomi: "いきおい", word: "勢い" },
+      { yomi: "せい", word: "精" }, { yomi: "しょう", word: "精" }, { yomi: "せいしん", word: "精神" },
+      { yomi: "せい", word: "製" },
+      { yomi: "ぜい", word: "税" },
+      { yomi: "せき", word: "責" }, { yomi: "せめる", word: "責める" }, { yomi: "せきにん", word: "責任" },
+      { yomi: "せき", word: "績" },
+      { yomi: "せつ", word: "接" }, { yomi: "つぐ", word: "接ぐ" }, { yomi: "せつぞく", word: "接続" },
+      { yomi: "せつ", word: "設" }, { yomi: "もうける", word: "設ける" },
+      { yomi: "ぜつ", word: "絶" }, { yomi: "たえる", word: "絶える" }, { yomi: "たやす", word: "絶やす" }, { yomi: "たつ", word: "絶つ" }, { yomi: "ぜっく", word: "絶句" },
+      { yomi: "そ", word: "祖" },
+      { yomi: "そ", word: "素" }, { yomi: "す", word: "素" },
+      { yomi: "そう", word: "総" },
+      { yomi: "ぞう", word: "造" }, { yomi: "つくる", word: "造る" },
+      { yomi: "ぞう", word: "像" }, { yomi: "そうぞう", word: "想像" },
+      { yomi: "ぞう", word: "増" }, { yomi: "ます", word: "増す" }, { yomi: "ふえる", word: "増える" }, { yomi: "ふやす", word: "増やす" },
+      { yomi: "そく", word: "則" },
+      { yomi: "そく", word: "測" }, { yomi: "はかる", word: "測る" }, { yomi: "よそく", word: "予測" },
+      { yomi: "ぞく", word: "属" },
+      { yomi: "りつ", word: "率" }, { yomi: "そつ", word: "率" }, { yomi: "ひきいる", word: "率いる" },
+      { yomi: "そん", word: "損" }, { yomi: "そこなう", word: "損なう" }, { yomi: "そこねる", word: "損ねる" }, { yomi: "そんがい", word: "損害" },
+      { yomi: "たい", word: "貸" }, { yomi: "かす", word: "貸す" },
+      { yomi: "たい", word: "態" }, { yomi: "たいど", word: "態度" },
+      { yomi: "だん", word: "団" }, { yomi: "とん", word: "団" }, { yomi: "しゅうだん", word: "集団" },
+      { yomi: "だん", word: "断" }, { yomi: "たつ", word: "断つ" }, { yomi: "ことわる", word: "断る" }, { yomi: "はんだん", word: "判断" }, { yomi: "だんてい", word: "断定" },
+      { yomi: "ちく", word: "築" }, { yomi: "きずく", word: "築く" },
+      { yomi: "ちょ", word: "貯" },
+      { yomi: "ちょう", word: "張" }, { yomi: "はる", word: "張る" },
+      { yomi: "てい", word: "停" },
+      { yomi: "てい", word: "提" }, { yomi: "さげる", word: "提げる" },
+      { yomi: "てい", word: "程" }, { yomi: "ほど", word: "程" },
+      { yomi: "てき", word: "適" }, { yomi: "てきせつ", word: "適切" },
+      { yomi: "とう", word: "統" }, { yomi: "すべる", word: "統べる" },
+      { yomi: "どう", word: "堂" },
+      { yomi: "どう", word: "銅" },
+      { yomi: "どう", word: "導" }, { yomi: "みちびく", word: "導く" },
+      { yomi: "とく", word: "特" },
+      { yomi: "どく", word: "独" }, { yomi: "ひとり", word: "独り" }, { yomi: "どくりつ", word: "独立" },
+      { yomi: "にん", word: "任" }, { yomi: "まかせる", word: "任せる" }, { yomi: "まかす", word: "任す" },
+      { yomi: "ねん", word: "燃" }, { yomi: "もえる", word: "燃える" }, { yomi: "もやす", word: "燃やす" }, { yomi: "もす", word: "燃す" },
+      { yomi: "のう", word: "能" },
+      { yomi: "は", word: "破" }, { yomi: "やぶる", word: "破る" }, { yomi: "やぶれる", word: "破れる" },
+      { yomi: "はん", word: "犯" }, { yomi: "おかす", word: "犯す" },
+      { yomi: "はん", word: "判" }, { yomi: "ばん", word: "判" },
+      { yomi: "はん", word: "版" }, { yomi: "しゅっぱん", word: "出版" },
+      { yomi: "ひ", word: "比" }, { yomi: "くらべる", word: "比べる" },
+      { yomi: "ひ", word: "肥" }, { yomi: "こえる", word: "肥える" }, { yomi: "こえ", word: "肥" }, { yomi: "こやす", word: "肥やす" }, { yomi: "こやし", word: "肥やし" },
+      { yomi: "ひ", word: "非" },
+      { yomi: "ひ", word: "費" }, { yomi: "ついやす", word: "費やす" }, { yomi: "ついえる", word: "費える" }, { yomi: "ひよう", word: "費用" },
+      { yomi: "び", word: "備" }, { yomi: "そなえる", word: "備える" }, { yomi: "そなわる", word: "備わる" },
+      { yomi: "ひょう", word: "評" }, { yomi: "ひょうか", word: "評価" },
+      { yomi: "ひん", word: "貧" }, { yomi: "びん", word: "貧" }, { yomi: "まずしい", word: "貧しい" },
+      { yomi: "ふ", word: "布" }, { yomi: "ぬの", word: "布" },
+      { yomi: "ふ", word: "婦" },
+      { yomi: "ふ", word: "富" }, { yomi: "ふう", word: "富" }, { yomi: "とむ", word: "富む" }, { yomi: "とみ", word: "富" },
+      { yomi: "ぶ", word: "武" }, { yomi: "む", word: "武" },
+      { yomi: "ふく", word: "復" },
+      { yomi: "ふく", word: "複" }, { yomi: "ふくすう", word: "複数" },
+      { yomi: "ぶつ", word: "仏" }, { yomi: "ほとけ", word: "仏" },
+      { yomi: "へん", word: "編" }, { yomi: "あむ", word: "編む" }, { yomi: "へんしゅう", word: "編集" },
+      { yomi: "べん", word: "弁" },
+      { yomi: "ほ", word: "保" }, { yomi: "たもつ", word: "保つ" },
+      { yomi: "ぼ", word: "墓" }, { yomi: "はか", word: "墓" },
+      { yomi: "ほう", word: "報" }, { yomi: "むくいる", word: "報いる" },
+      { yomi: "ほう", word: "豊" }, { yomi: "ゆたか", word: "豊か" },
+      { yomi: "ぼう", word: "防" }, { yomi: "ふせぐ", word: "防ぐ" }, { yomi: "よぼう", word: "予防" },
+      { yomi: "ぼう", word: "貿" },
+      { yomi: "ぼう", word: "暴" }, { yomi: "ばく", word: "暴" }, { yomi: "あばく", word: "暴く" }, { yomi: "あばれる", word: "暴れる" },
+      { yomi: "みゃく", word: "脈" },
+      { yomi: "む", word: "務" }, { yomi: "つとめる", word: "務める" },
+      { yomi: "めい", word: "迷" }, { yomi: "まよう", word: "迷う" },
+      { yomi: "めん", word: "綿" }, { yomi: "わた", word: "綿" },
+      { yomi: "ゆ", word: "輸" }, { yomi: "ゆにゅう", word: "輸入" },
+      { yomi: "よ", word: "余" }, { yomi: "あまる", word: "余る" }, { yomi: "あます", word: "余す" },
+      { yomi: "よう", word: "容" },
+      { yomi: "りゃく", word: "略" },
+      { yomi: "りゅう", word: "留" }, { yomi: "る", word: "留" }, { yomi: "とめる", word: "留める" }, { yomi: "とまる", word: "留まる" },
+      { yomi: "りょう", word: "領" },
+      { yomi: "れき", word: "歴" },
+      { yomi: "ゆめ", word: "夢" }, { yomi: "いし", word: "意志" }, { yomi: "せいよう", word: "西洋" }, { yomi: "せんもん", word: "専門" },
+
+      // 6年配当漢字（全191字・音訓・熟語）
+      { yomi: "い", word: "胃" },
+      { yomi: "い", word: "異" }, { yomi: "こと", word: "異" }, { yomi: "ことなる", word: "異なる" },
+      { yomi: "い", word: "遺" }, { yomi: "ゆい", word: "遺" }, { yomi: "いせき", word: "遺跡" },
+      { yomi: "いき", word: "域" }, { yomi: "ちいき", word: "地域" },
+      { yomi: "う", word: "宇" }, { yomi: "うちゅう", word: "宇宙" },
+      { yomi: "えい", word: "映" }, { yomi: "うつる", word: "映る" }, { yomi: "うつす", word: "映す" }, { yomi: "はえる", word: "映える" },
+      { yomi: "えん", word: "延" }, { yomi: "のびる", word: "延びる" }, { yomi: "のべる", word: "延べる" }, { yomi: "のばす", word: "延ばす" }, { yomi: "えんき", word: "延期" },
+      { yomi: "えん", word: "沿" }, { yomi: "そう", word: "沿う" },
+      { yomi: "おん", word: "恩" }, { yomi: "おんけい", word: "恩恵" },
+      { yomi: "が", word: "我" }, { yomi: "われ", word: "我" }, { yomi: "わ", word: "我" },
+      { yomi: "かい", word: "灰" }, { yomi: "はい", word: "灰" },
+      { yomi: "かく", word: "拡" },
+      { yomi: "かく", word: "革" }, { yomi: "かわ", word: "革" }, { yomi: "へんかく", word: "変革" },
+      { yomi: "かく", word: "閣" },
+      { yomi: "かつ", word: "割" }, { yomi: "わる", word: "割る" }, { yomi: "わり", word: "割" }, { yomi: "われる", word: "割れる" }, { yomi: "さく", word: "割く" },
+      { yomi: "かぶ", word: "株" },
+      { yomi: "かん", word: "干" }, { yomi: "ほす", word: "干す" }, { yomi: "ひる", word: "干る" },
+      { yomi: "かん", word: "巻" }, { yomi: "まく", word: "巻く" }, { yomi: "まき", word: "巻" }, { yomi: "うずまく", word: "うず巻く" },
+      { yomi: "かん", word: "看" }, { yomi: "かんばん", word: "看板" },
+      { yomi: "かん", word: "簡" }, { yomi: "かんたん", word: "簡単" },
+      { yomi: "き", word: "危" }, { yomi: "あぶない", word: "危ない" }, { yomi: "あやうい", word: "危うい" }, { yomi: "あやぶむ", word: "危ぶむ" }, { yomi: "きき", word: "危機" },
+      { yomi: "き", word: "机" }, { yomi: "つくえ", word: "机" },
+      { yomi: "き", word: "揮" },
+      { yomi: "き", word: "貴" }, { yomi: "たっとい", word: "貴い" }, { yomi: "とうとい", word: "貴い" }, { yomi: "たっとぶ", word: "貴ぶ" }, { yomi: "とうとぶ", word: "貴ぶ" },
+      { yomi: "ぎ", word: "疑" }, { yomi: "うたがう", word: "疑う" },
+      { yomi: "きゅう", word: "吸" }, { yomi: "すう", word: "吸う" }, { yomi: "こきゅう", word: "呼吸" },
+      { yomi: "きょう", word: "供" }, { yomi: "く", word: "供" }, { yomi: "そなえる", word: "供える" }, { yomi: "とも", word: "供" }, { yomi: "きょうきゅう", word: "供給" },
+      { yomi: "きょう", word: "胸" }, { yomi: "むね", word: "胸" }, { yomi: "むな", word: "胸" },
+      { yomi: "きょう", word: "郷" }, { yomi: "ごう", word: "郷" }, { yomi: "きょうど", word: "郷土" },
+      { yomi: "きん", word: "勤" }, { yomi: "ごん", word: "勤" }, { yomi: "つとめる", word: "勤める" }, { yomi: "つとまる", word: "勤まる" }, { yomi: "てんきん", word: "転勤" },
+      { yomi: "きん", word: "筋" }, { yomi: "すじ", word: "筋" }, { yomi: "どうすじ", word: "道筋" },
+      { yomi: "けい", word: "系" }, { yomi: "せいたいけい", word: "生態系" },
+      { yomi: "けい", word: "敬" }, { yomi: "うやまう", word: "敬う" }, { yomi: "けいえん", word: "敬遠" },
+      { yomi: "けい", word: "警" }, { yomi: "けいさつ", word: "警察" },
+      { yomi: "げき", word: "劇" },
+      { yomi: "げき", word: "激" }, { yomi: "はげしい", word: "激しい" },
+      { yomi: "けつ", word: "穴" }, { yomi: "あな", word: "穴" },
+      { yomi: "けん", word: "券" },
+      { yomi: "けん", word: "絹" },
+      { yomi: "けん", word: "権" }, { yomi: "ごん", word: "権" }, { yomi: "ちょさくけん", word: "著作権" },
+      { yomi: "けん", word: "憲" },
+      { yomi: "げん", word: "源" }, { yomi: "みなもと", word: "源" }, { yomi: "しげん", word: "資源" },
+      { yomi: "げん", word: "厳" }, { yomi: "ごん", word: "厳" }, { yomi: "おごそか", word: "厳か" }, { yomi: "きびしい", word: "厳しい" },
+      { yomi: "こ", word: "己" }, { yomi: "き", word: "己" }, { yomi: "おのれ", word: "己" },
+      { yomi: "こ", word: "呼" }, { yomi: "よぶ", word: "呼ぶ" },
+      { yomi: "ご", word: "誤" }, { yomi: "あやまる", word: "誤る" },
+      { yomi: "こう", word: "后" }, { yomi: "ご", word: "后" },
+      { yomi: "こう", word: "孝" },
+      { yomi: "こう", word: "皇" }, { yomi: "おう", word: "皇" },
+      { yomi: "こう", word: "紅" }, { yomi: "く", word: "紅" }, { yomi: "べに", word: "紅" }, { yomi: "くれない", word: "紅" },
+      { yomi: "こう", word: "降" }, { yomi: "おりる", word: "降りる" }, { yomi: "おろす", word: "降ろす" }, { yomi: "ふる", word: "降る" }, { yomi: "しょうこうぐち", word: "昇降口" },
+      { yomi: "こう", word: "鋼" }, { yomi: "はがね", word: "鋼" },
+      { yomi: "こく", word: "刻" }, { yomi: "きざむ", word: "刻む" },
+      { yomi: "こく", word: "穀" }, { yomi: "こくもつ", word: "穀物" },
+      { yomi: "こつ", word: "骨" }, { yomi: "ほね", word: "骨" }, { yomi: "てっこつ", word: "鉄骨" },
+      { yomi: "こん", word: "困" }, { yomi: "こまる", word: "困る" }, { yomi: "こんなん", word: "困難" },
+      { yomi: "さ", word: "砂" }, { yomi: "しゃ", word: "砂" }, { yomi: "すな", word: "砂" }, { yomi: "さとう", word: "砂糖" },
+      { yomi: "ざ", word: "座" }, { yomi: "すわる", word: "座る" }, { yomi: "ざせき", word: "座席" },
+      { yomi: "さい", word: "済" }, { yomi: "すむ", word: "済む" }, { yomi: "すます", word: "済ます" }, { yomi: "しようずみ", word: "使用済み" },
+      { yomi: "さい", word: "裁" }, { yomi: "たつ", word: "裁つ" }, { yomi: "さばく", word: "裁く" },
+      { yomi: "さく", word: "策" }, { yomi: "たいさく", word: "対策" },
+      { yomi: "さつ", word: "冊" }, { yomi: "さく", word: "冊" }, { yomi: "いっさつ", word: "一冊" },
+      { yomi: "さん", word: "蚕" }, { yomi: "かいこ", word: "蚕" },
+      { yomi: "し", word: "至" }, { yomi: "いたる", word: "至る" },
+      { yomi: "し", word: "私" }, { yomi: "わたくし", word: "私" }, { yomi: "わたし", word: "私" },
+      { yomi: "し", word: "姿" }, { yomi: "すがた", word: "姿" },
+      { yomi: "し", word: "視" }, { yomi: "しかい", word: "視界" },
+      { yomi: "し", word: "詞" },
+      { yomi: "し", word: "誌" },
+      { yomi: "じ", word: "磁" },
+      { yomi: "しゃ", word: "射" }, { yomi: "いる", word: "射る" },
+      { yomi: "しゃ", word: "捨" }, { yomi: "すてる", word: "捨てる" },
+      { yomi: "しゃく", word: "尺" },
+      { yomi: "じゃく", word: "若" }, { yomi: "にゃく", word: "若" }, { yomi: "わかい", word: "若い" }, { yomi: "もしくは", word: "若しくは" },
+      { yomi: "じゅ", word: "樹" }, { yomi: "じゅもく", word: "樹木" },
+      { yomi: "しゅう", word: "収" }, { yomi: "かいしゅう", word: "回収" },
+      { yomi: "しゅう", word: "宗" }, { yomi: "そう", word: "宗" }, { yomi: "しゅうきょう", word: "宗教" },
+      { yomi: "しゅう", word: "就" }, { yomi: "じゅ", word: "就" }, { yomi: "つく", word: "就く" }, { yomi: "つける", word: "就ける" },
+      { yomi: "しゅう", word: "衆" }, { yomi: "しゅ", word: "衆" },
+      { yomi: "じゅう", word: "従" }, { yomi: "しょう", word: "従" }, { yomi: "じゅ", word: "従" }, { yomi: "したがう", word: "従う" }, { yomi: "したがえる", word: "従える" },
+      { yomi: "じゅう", word: "縦" }, { yomi: "たて", word: "縦" },
+      { yomi: "しゅく", word: "縮" }, { yomi: "ちぢむ", word: "縮む" }, { yomi: "ちぢまる", word: "縮まる" }, { yomi: "ちぢめる", word: "縮める" }, { yomi: "ちぢれる", word: "縮れる" }, { yomi: "ちぢらす", word: "縮らす" },
+      { yomi: "じゅく", word: "熟" }, { yomi: "うれる", word: "熟れる" }, { yomi: "じゅくご", word: "熟語" },
+      { yomi: "じゅん", word: "純" }, { yomi: "じゅんすい", word: "純粋" },
+      { yomi: "しょ", word: "処" },
+      { yomi: "しょ", word: "署" },
+      { yomi: "しょ", word: "諸" },
+      { yomi: "じょ", word: "除" }, { yomi: "じ", word: "除" }, { yomi: "のぞく", word: "除く" },
+      { yomi: "しょう", word: "承" }, { yomi: "うけたまわる", word: "承る" },
+      { yomi: "しょう", word: "将" }, { yomi: "しょうらい", word: "将来" },
+      { yomi: "しょう", word: "傷" }, { yomi: "きず", word: "傷" }, { yomi: "いたむ", word: "傷む" }, { yomi: "いためる", word: "傷める" }, { yomi: "きずつける", word: "傷つける" },
+      { yomi: "しょう", word: "障" }, { yomi: "さわる", word: "障る" }, { yomi: "しょうがい", word: "障害" },
+      { yomi: "じょう", word: "蒸" }, { yomi: "むす", word: "蒸す" }, { yomi: "むれる", word: "蒸れる" }, { yomi: "むらす", word: "蒸らす" },
+      { yomi: "しん", word: "針" }, { yomi: "はり", word: "針" },
+      { yomi: "じん", word: "仁" }, { yomi: "に", word: "仁" },
+      { yomi: "すい", word: "垂" }, { yomi: "たれる", word: "垂れる" }, { yomi: "たらす", word: "垂らす" },
+      { yomi: "すい", word: "推" }, { yomi: "おす", word: "推す" }, { yomi: "すいてい", word: "推定" },
+      { yomi: "すん", word: "寸" },
+      { yomi: "せい", word: "盛" }, { yomi: "じょう", word: "盛" }, { yomi: "もる", word: "盛る" }, { yomi: "さかる", word: "盛る" }, { yomi: "さかん", word: "盛ん" }, { yomi: "もりあがる", word: "盛り上がる" },
+      { yomi: "せい", word: "聖" }, { yomi: "しょう", word: "聖" },
+      { yomi: "せい", word: "誠" }, { yomi: "まこと", word: "誠" }, { yomi: "せいい", word: "誠意" },
+      { yomi: "せん", word: "宣" }, { yomi: "せんげん", word: "宣言" },
+      { yomi: "せん", word: "専" },
+      { yomi: "せん", word: "泉" }, { yomi: "いずみ", word: "泉" },
+      { yomi: "せん", word: "洗" }, { yomi: "あらう", word: "洗う" },
+      { yomi: "せん", word: "染" }, { yomi: "そめる", word: "染める" }, { yomi: "そまる", word: "染まる" }, { yomi: "しみる", word: "染みる" }, { yomi: "しみ", word: "染み" }, { yomi: "かんせん", word: "感染" },
+      { yomi: "せん", word: "銭" }, { yomi: "ぜに", word: "銭" }, { yomi: "せんとう", word: "銭湯" },
+      { yomi: "ぜん", word: "善" }, { yomi: "よい", word: "善い" },
+      { yomi: "そう", word: "奏" }, { yomi: "かなでる", word: "奏でる" },
+      { yomi: "そう", word: "窓" }, { yomi: "まど", word: "窓" },
+      { yomi: "そう", word: "創" }, { yomi: "つくる", word: "創る" },
+      { yomi: "そう", word: "装" }, { yomi: "しょう", word: "装" }, { yomi: "よそおう", word: "装う" },
+      { yomi: "そう", word: "層" }, { yomi: "ちそう", word: "地層" },
+      { yomi: "そう", word: "操" }, { yomi: "みさお", word: "操" }, { yomi: "あやつる", word: "操る" }, { yomi: "そうさ", word: "操作" },
+      { yomi: "ぞう", word: "蔵" }, { yomi: "くら", word: "蔵" },
+      { yomi: "ぞう", word: "臓" },
+      { yomi: "そん", word: "存" }, { yomi: "ぞん", word: "存" }, { yomi: "そんぞく", word: "存続" },
+      { yomi: "そん", word: "尊" }, { yomi: "たっとい", word: "尊い" }, { yomi: "とうとい", word: "尊い" }, { yomi: "たっとぶ", word: "尊ぶ" }, { yomi: "とうとぶ", word: "尊ぶ" },
+      { yomi: "たく", word: "宅" },
+      { yomi: "たん", word: "担" }, { yomi: "かつぐ", word: "担ぐ" }, { yomi: "になう", word: "担う" },
+      { yomi: "たん", word: "探" }, { yomi: "さぐる", word: "探る" }, { yomi: "さがす", word: "探す" },
+      { yomi: "たん", word: "誕" }, { yomi: "たんじょうび", word: "誕生日" },
+      { yomi: "だん", word: "段" }, { yomi: "だんらく", word: "段落" },
+      { yomi: "だん", word: "暖" }, { yomi: "あたたか", word: "暖か" }, { yomi: "あたたかい", word: "暖かい" }, { yomi: "あたたまる", word: "暖まる" }, { yomi: "あたためる", word: "暖める" }, { yomi: "だんろ", word: "暖炉" },
+      { yomi: "ち", word: "値" }, { yomi: "ね", word: "値" }, { yomi: "あたい", word: "値" },
+      { yomi: "ちゅう", word: "宙" },
+      { yomi: "ちゅう", word: "忠" },
+      { yomi: "ちょ", word: "著" }, { yomi: "あらわす", word: "著す" }, { yomi: "いちじるしい", word: "著しい" },
+      { yomi: "ちょう", word: "庁" },
+      { yomi: "ちょう", word: "頂" }, { yomi: "いただく", word: "頂く" }, { yomi: "いただき", word: "頂" },
+      { yomi: "ちょう", word: "腸" },
+      { yomi: "ちょう", word: "潮" }, { yomi: "しお", word: "潮" },
+      { yomi: "ちん", word: "賃" }, { yomi: "ちんぎん", word: "賃金" },
+      { yomi: "つう", word: "痛" }, { yomi: "いたい", word: "痛い" }, { yomi: "いたむ", word: "痛む" }, { yomi: "いためる", word: "痛める" },
+      { yomi: "てき", word: "敵" }, { yomi: "かたき", word: "敵" },
+      { yomi: "てん", word: "展" }, { yomi: "てんじ", word: "展示" }, { yomi: "てんらんかい", word: "展覧会" },
+      { yomi: "とう", word: "討" }, { yomi: "うつ", word: "討つ" },
+      { yomi: "とう", word: "党" },
+      { yomi: "とう", word: "糖" },
+      { yomi: "とどける", word: "届ける" }, { yomi: "とどく", word: "届く" },
+      { yomi: "なん", word: "難" }, { yomi: "かたい", word: "難い" }, { yomi: "むずかしい", word: "難しい" },
+      { yomi: "にゅう", word: "乳" }, { yomi: "ちち", word: "乳" }, { yomi: "ち", word: "乳" }, { yomi: "ほにゅうるい", word: "ほ乳類" },
+      { yomi: "にん", word: "認" }, { yomi: "みとめる", word: "認める" },
+      { yomi: "のう", word: "納" }, { yomi: "なっ", word: "納" }, { yomi: "な", word: "納" }, { yomi: "なん", word: "納" }, { yomi: "とう", word: "納" }, { yomi: "おさめる", word: "納める" }, { yomi: "おさまる", word: "納まる" },
+      { yomi: "のう", word: "脳" },
+      { yomi: "は", word: "派" },
+      { yomi: "はい", word: "拝" }, { yomi: "おがむ", word: "拝む" },
+      { yomi: "はい", word: "背" }, { yomi: "せ", word: "背" }, { yomi: "せい", word: "背" }, { yomi: "そむく", word: "背く" }, { yomi: "そむける", word: "背ける" }, { yomi: "せなか", word: "背中" },
+      { yomi: "はい", word: "肺" },
+      { yomi: "はい", word: "俳" }, { yomi: "はいく", word: "俳句" },
+      { yomi: "はん", word: "班" },
+      { yomi: "ばん", word: "晩" }, { yomi: "こんばん", word: "今晩" },
+      { yomi: "ひ", word: "否" }, { yomi: "いな", word: "否" },
+      { yomi: "ひ", word: "批" }, { yomi: "ひはん", word: "批判" },
+      { yomi: "ひ", word: "秘" }, { yomi: "ひめる", word: "秘める" }, { yomi: "ひみつ", word: "秘密" },
+      { yomi: "ふく", word: "腹" }, { yomi: "はら", word: "腹" },
+      { yomi: "ふん", word: "奮" }, { yomi: "ふるう", word: "奮う" },
+      { yomi: "へい", word: "並" }, { yomi: "なみ", word: "並" }, { yomi: "ならべる", word: "並べる" }, { yomi: "ならぶ", word: "並ぶ" }, { yomi: "ならびに", word: "並びに" },
+      { yomi: "へい", word: "陛" },
+      { yomi: "へい", word: "閉" }, { yomi: "とじる", word: "閉じる" }, { yomi: "とざす", word: "閉ざす" }, { yomi: "しめる", word: "閉める" }, { yomi: "しまる", word: "閉まる" },
+      { yomi: "へん", word: "片" }, { yomi: "かた", word: "片" }, { yomi: "かたすみ", word: "片すみ" },
+      { yomi: "ほ", word: "補" }, { yomi: "おぎなう", word: "補う" },
+      { yomi: "ぼ", word: "暮" }, { yomi: "くれる", word: "暮れる" }, { yomi: "くらす", word: "暮らす" },
+      { yomi: "ほう", word: "宝" }, { yomi: "たから", word: "宝" },
+      { yomi: "ほう", word: "訪" }, { yomi: "おとずれる", word: "訪れる" }, { yomi: "たずねる", word: "訪ねる" },
+      { yomi: "ぼう", word: "亡" }, { yomi: "もう", word: "亡" }, { yomi: "ない", word: "亡い" },
+      { yomi: "ぼう", word: "忘" }, { yomi: "わすれる", word: "忘れる" },
+      { yomi: "ぼう", word: "棒" },
+      { yomi: "まい", word: "枚" },
+      { yomi: "まく", word: "幕" }, { yomi: "ばく", word: "幕" },
+      { yomi: "みつ", word: "密" },
+      { yomi: "めい", word: "盟" },
+      { yomi: "も", word: "模" }, { yomi: "ぼ", word: "模" }, { yomi: "もけい", word: "模型" },
+      { yomi: "やく", word: "訳" }, { yomi: "わけ", word: "訳" }, { yomi: "いいわけ", word: "言い訳" },
+      { yomi: "ゆう", word: "郵" },
+      { yomi: "ゆう", word: "優" }, { yomi: "やさしい", word: "優しい" }, { yomi: "すぐれる", word: "優れる" },
+      { yomi: "よう", word: "幼" }, { yomi: "おさない", word: "幼い" },
+      { yomi: "よく", word: "欲" }, { yomi: "ほっする", word: "欲する" }, { yomi: "ほしい", word: "欲しい" },
+      { yomi: "よく", word: "翌" },
+      { yomi: "らん", word: "乱" }, { yomi: "みだれる", word: "乱れる" }, { yomi: "みだす", word: "乱す" },
+      { yomi: "らん", word: "卵" }, { yomi: "たまご", word: "卵" },
+      { yomi: "らん", word: "覧" },
+      { yomi: "り", word: "裏" }, { yomi: "うら", word: "裏" },
+      { yomi: "りつ", word: "律" }, { yomi: "りち", word: "律" },
+      { yomi: "りん", word: "臨" }, { yomi: "のぞむ", word: "臨む" }, { yomi: "りんじ", word: "臨時" },
+      { yomi: "ろう", word: "朗" }, { yomi: "ほがらか", word: "朗らか" }, { yomi: "ろうどく", word: "朗読" },
+      { yomi: "ろん", word: "論" }, { yomi: "ぎろん", word: "議論" },
+      { yomi: "うか", word: "羽化" }, { yomi: "ぎだい", word: "議題" }, { yomi: "ごういん", word: "強引" }, { yomi: "さいばい", word: "栽培" },
+      { yomi: "しりょう", word: "資料" }, { yomi: "せっちゃくざい", word: "接着剤" }, { yomi: "たな", word: "棚" }, { yomi: "むじんぞう", word: "無尽蔵" },
+      { yomi: "しゅうがくりょこう", word: "修学旅行" }
     ];
+
+    /**
+     * 形容詞（「大きい」「大きな」「大きく」「大きかった」等）や動詞の送り仮名・活用を自動展開する辞書を構築
+     */
+    const KANJI_DICT = (() => {
+      const expanded = [];
+      const seen = new Set();
+      const addEntry = (yomi, word) => {
+        const key = `${yomi}:${word}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          expanded.push({ yomi, word });
+        }
+      };
+
+      const GODAN_CONJ = {
+        "う": { a: "わ", i: "い", u: "う", e: "え", o: "お", te: "って", ta: "った" },
+        "く": { a: "か", i: "き", u: "く", e: "け", o: "こ", te: "いて", ta: "いた" },
+        "ぐ": { a: "が", i: "ぎ", u: "ぐ", e: "げ", o: "ご", te: "いで", ta: "いだ" },
+        "す": { a: "さ", i: "し", u: "す", e: "せ", o: "そ", te: "して", ta: "した" },
+        "つ": { a: "た", i: "ち", u: "つ", e: "て", o: "と", te: "って", ta: "った" },
+        "ぬ": { a: "な", i: "に", u: "ぬ", e: "ね", o: "の", te: "んで", ta: "んだ" },
+        "ぶ": { a: "ば", i: "び", u: "ぶ", e: "べ", o: "ぼ", te: "んで", ta: "んだ" },
+        "む": { a: "ま", i: "み", u: "む", e: "め", o: "も", te: "んで", ta: "んだ" },
+        "る": { a: "ら", i: "り", u: "る", e: "れ", o: "ろ", te: "って", ta: "った" }
+      };
+
+      for (const item of KANJI_DICT_BASE) {
+        const { yomi, word, adjNa } = item;
+        addEntry(yomi, word);
+
+        // 1) イ形容詞の活用展開（例：大きい → 大きな / 大きく / 大きかった / 大きければ / 大きくて / 大きさ）
+        if (yomi.endsWith("い") && word.endsWith("い") && yomi.length >= 2 && word.length >= 2) {
+          const yStem = yomi.slice(0, -1);
+          const wStem = word.slice(0, -1);
+          const suffixes = ["く", "くない", "かった", "ければ", "くて", "さ", "そう"];
+          if (adjNa) suffixes.push("な"); // 「大きな」「小さな」など連体詞形にも対応
+          for (const suf of suffixes) {
+            addEntry(yStem + suf, wStem + suf);
+          }
+          continue;
+        }
+
+        // 2) 一段動詞の活用展開（例：考える → 考えた / 考えて / 考えます / 考えない / 考えられる）
+        if (yomi.endsWith("る") && word.endsWith("る") && yomi.length >= 2 && word.length >= 2) {
+          const prevYomi = yomi[yomi.length - 2];
+          const isIchidanVowel = "いきしちにひみりぎじぢびぴえけせてねへめれげぜでべぺ".includes(prevYomi);
+          const isIchidanWord = /[\u4E00-\u9FFF]る$/.test(word) || /[いきしちにひみりぎじぢびぴえけせてねへめれげぜでべぺ]る$/.test(word);
+          if (isIchidanVowel && isIchidanWord) {
+            const yStem = yomi.slice(0, -1);
+            const wStem = word.slice(0, -1);
+            const ichidanSuf = ["た", "て", "ない", "なかった", "ます", "ました", "ません", "よう", "られる", "させる", "れば"];
+            for (const suf of ichidanSuf) {
+              addEntry(yStem + suf, wStem + suf);
+            }
+            continue;
+          }
+        }
+
+        // 3) 五段動詞・カ変動詞の活用展開（例：思う → 思った / 思って / 思います / 思わない、行く → 行った / 行って 等）
+        const lastYomi = yomi[yomi.length - 1];
+        const lastWord = word[word.length - 1];
+        if (yomi === "いく" && word === "行く") {
+          ["いった", "いって", "いきます", "いかない", "いこう", "いけば"].forEach((s, idx) => {
+            const wSuf = ["った", "って", "きます", "かない", "こう", "けば"][idx];
+            addEntry(s, "行" + wSuf);
+          });
+          continue;
+        }
+        if (yomi === "くる" && word === "来る") {
+          addEntry("きた", "来た");
+          addEntry("きて", "来て");
+          addEntry("きます", "来ます");
+          addEntry("こない", "来ない");
+          addEntry("こよう", "来よう");
+          addEntry("くれば", "来れば");
+          continue;
+        }
+        if (GODAN_CONJ[lastYomi] && lastYomi === lastWord && yomi.length >= 2 && word.length >= 2) {
+          const c = GODAN_CONJ[lastYomi];
+          const yStem = yomi.slice(0, -1);
+          const wStem = word.slice(0, -1);
+          const godanSuf = [
+            c.ta, c.te,
+            c.i, c.i + "ます", c.i + "ました", c.i + "ません", c.i + "たい",
+            c.a + "ない", c.a + "なかった", c.a + "れる", c.a + "せる",
+            c.e + "ば", c.e + "る",
+            c.o + "う"
+          ];
+          for (const suf of godanSuf) {
+            addEntry(yStem + suf, wStem + suf);
+          }
+        }
+      }
+      return expanded;
+    })();
 
     // =========================================================================
     // 4. 12キーかなパネルデータ（トグル＆フリック両対応・同一配列）
@@ -2372,6 +3313,7 @@
       essayText: "",
       cursorIndex: 0,         // essayText内の挿入位置（0〜essayText.length）
       inputTarget: "essay",   // 'essay' | 'name'
+      confirmedAnchor: { essay: 0, name: 0, reflection: 0 }, // 確定ボタン押下位置（これ以降の文字のみ変換対象）
       kanaPanelOpen: false,
       kanaPanelSide: "right", // 初期設定：右端 ('right' | 'left')
       keypadMode: "kana",     // 'kana' | 'abc' | '123'
@@ -2426,7 +3368,6 @@
       document.getElementById('btn-back-top').textContent = ui.backTop;
       document.getElementById('themes-grade-badge').textContent = ui.name;
       document.getElementById('themes-page-title').textContent = ui.themesTitle;
-      document.getElementById('random-btn-label').textContent = ui.randomBtn;
 
       // 3ページ目ヘッダー・タブ
       document.getElementById('ws-back-themes-btn').textContent = ui.backThemes;
@@ -2493,9 +3434,6 @@
       document.getElementById('s6-write-title').textContent = ui.s6WriteTitle;
       document.getElementById('s6-write-hint').textContent = ui.s6WriteHint;
       document.getElementById('reflection-textarea').placeholder = ui.s6Placeholder;
-      document.getElementById('s6-change-label').textContent = ui.s6ChangeLabel;
-      document.getElementById('tc-btn-1').textContent = ui.s6Change1;
-      document.getElementById('tc-btn-2').textContent = ui.s6Change2;
       document.getElementById('s6-prev-btn').textContent = ui.s6Prev;
       document.getElementById('s6-other-theme-btn').textContent = ui.s6OtherTheme;
       document.getElementById('s6-finish-btn').textContent = ui.s6FinishBtn;
@@ -2557,6 +3495,7 @@
       state.cursorIndex = 0;
       state.paperSize = 200; // 初期値は200字（20字×10行）
       state.inputTarget = "essay";
+      state.confirmedAnchor = { essay: 0, name: 0, reflection: 0 };
       state.kanaPanelOpen = false;
       state.kanaPanelSide = "right"; // 初期設定は右端
       state.reflectionRatings = [null, null, null, null];
@@ -2599,7 +3538,6 @@
 
       document.getElementById('reflection-textarea').value = "";
       renderReflectionCriteria();
-      updateThoughtChangeButtons();
 
       updateStanceUI();
       setSpeechTimerPreset(60);
@@ -2750,6 +3688,7 @@
 
       state.essayText = draft;
       state.cursorIndex = draft.length;
+      state.confirmedAnchor.essay = draft.length;
       state.inputTarget = "essay";
       renderGenkouyoushi();
       updateKanjiCandidates();
@@ -2818,6 +3757,7 @@
 
       state.essayText = template;
       state.cursorIndex = template.length;
+      state.confirmedAnchor.essay = template.length;
       state.inputTarget = "essay";
       updateInputTargetIndicator();
       renderGenkouyoushi();
@@ -2827,6 +3767,7 @@
     function clearEssay() {
       state.essayText = "";
       state.cursorIndex = 0;
+      state.confirmedAnchor.essay = 0;
       state.inputTarget = "essay";
       updateInputTargetIndicator();
       renderGenkouyoushi();
@@ -3010,7 +3951,19 @@
       } else {
         state.cursorIndex = state.essayText.length;
       }
+      state.confirmedAnchor.essay = state.cursorIndex;
 
+      renderGenkouyoushi();
+      updateKanjiCandidates();
+      focusHiddenImeInput();
+    }
+
+    function focusGenkouEnd() {
+      state.inputTarget = "essay";
+      state.lastToggleKey = null;
+      updateInputTargetIndicator();
+      state.cursorIndex = state.essayText.length;
+      state.confirmedAnchor.essay = state.cursorIndex;
       renderGenkouyoushi();
       updateKanjiCandidates();
       focusHiddenImeInput();
@@ -3295,8 +4248,10 @@
 
       const isAbc = state.keypadMode === 'abc';
       const is123 = state.keypadMode === '123';
+      const eijiTopLabel = isAbc ? 'あいう' : 'ABC';
       const eijiLabel = isAbc ? 'かな' : 'えいじ';
       const eijiNextMode = isAbc ? 'kana' : 'abc';
+      const suujiTopLabel = is123 ? 'あいう' : '123';
       const suujiLabel = is123 ? 'かな' : 'すうじ';
       const suujiNextMode = is123 ? 'kana' : '123';
 
@@ -3334,19 +4289,21 @@
         </button>
 
         <!-- 3行目 -->
-        <button type="button" onclick="setKeypadMode('${eijiNextMode}')" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${isAbc ? 'ring-2 ring-sky-500 bg-white' : ''}">
-          <span class="text-[12px] font-medium">${eijiLabel}</span>
+        <button type="button" onclick="setKeypadMode('${eijiNextMode}')" class="ios-key-func flex flex-col items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${isAbc ? 'ring-2 ring-sky-500 bg-white' : ''}">
+          <span class="text-[11px] font-bold leading-none text-slate-700">${eijiTopLabel}</span>
+          <span class="text-[10px] font-medium leading-none mt-0.5">${eijiLabel}</span>
         </button>
         ${renderKanaBtn(6)}
         ${renderKanaBtn(7)}
         ${renderKanaBtn(8)}
-        <button type="button" onclick="insertNewlineAtCursor()" title="改行" class="row-span-2 ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
-          <span class="text-[12px] font-medium">改行</span>
+        <button type="button" onpointerdown="event.preventDefault(); handleConfirmOrNewlineButton();" title="確定 / 改行" class="row-span-2 ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400">
+          <span id="keypad-enter-label" class="text-[12px] font-medium">${hasUnconfirmedKana() ? '確定' : '改行'}</span>
         </button>
 
         <!-- 4行目 -->
-        <button type="button" onclick="setKeypadMode('${suujiNextMode}')" class="ios-key-func flex items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${is123 ? 'ring-2 ring-sky-500 bg-white' : ''}">
-          <span class="text-[12px] font-medium">${suujiLabel}</span>
+        <button type="button" onclick="setKeypadMode('${suujiNextMode}')" class="ios-key-func flex flex-col items-center justify-center text-slate-900 cursor-pointer active:bg-slate-400 ${is123 ? 'ring-2 ring-sky-500 bg-white' : ''}">
+          <span class="text-[11px] font-bold leading-none text-slate-700">${suujiTopLabel}</span>
+          <span class="text-[10px] font-medium leading-none mt-0.5">${suujiLabel}</span>
         </button>
         ${renderKanaBtn(9)}
         ${renderKanaBtn(10)}
@@ -3699,10 +4656,72 @@
       updateKanjiCandidates();
     }
 
+    /**
+     * 未確定のひらがな（変換候補の対象となる入力）があるかどうかを判定する
+     */
+    function hasUnconfirmedKana() {
+      let textBeforeCursor = "";
+      let anchor = 0;
+      if (state.inputTarget === 'name') {
+        const nameInput = document.getElementById('student-name-input');
+        const pos = nameInput ? (nameInput.selectionStart ?? nameInput.value.length) : state.studentName.length;
+        anchor = Math.min(state.confirmedAnchor.name || 0, pos);
+        textBeforeCursor = (nameInput ? nameInput.value : state.studentName).slice(anchor, pos);
+      } else if (state.inputTarget === 'reflection') {
+        const refInput = document.getElementById('reflection-textarea');
+        const pos = refInput ? (refInput.selectionStart ?? refInput.value.length) : state.reflectionText.length;
+        anchor = Math.min(state.confirmedAnchor.reflection || 0, pos);
+        textBeforeCursor = (refInput ? refInput.value : state.reflectionText).slice(anchor, pos);
+      } else {
+        anchor = Math.min(state.confirmedAnchor.essay || 0, state.cursorIndex);
+        textBeforeCursor = state.essayText.slice(anchor, state.cursorIndex);
+      }
+      return /([ぁ-んー]{1,10})$/.test(textBeforeCursor);
+    }
+
+    /**
+     * 「確定」兼「改行」ボタンの押下処理：
+     * 未確定のひらがながある間は「確定」として動作し、確定済みの状態では「改行」として動作する
+     */
+    function handleConfirmOrNewlineButton() {
+      if (hasUnconfirmedKana()) {
+        confirmKanaConversion();
+      } else {
+        insertNewlineAtCursor();
+      }
+    }
+
     function insertNewlineAtCursor() {
       state.lastToggleKey = null;
       if (state.inputTarget === 'name') return;
       insertTextAtCursor("\n");
+      if (state.inputTarget === 'essay') {
+        state.confirmedAnchor.essay = state.cursorIndex;
+      } else if (state.inputTarget === 'reflection') {
+        const refInput = document.getElementById('reflection-textarea');
+        state.confirmedAnchor.reflection = refInput ? (refInput.selectionStart ?? refInput.value.length) : state.reflectionText.length;
+      }
+      updateKanjiCandidates();
+    }
+
+    /**
+     * 「確定」ボタン押下処理：
+     * 現在のカーソル位置までを確定済みとし、これ以降に入力した文字だけを変換候補の対象にする
+     */
+    function confirmKanaConversion() {
+      state.lastToggleKey = null;
+      if (state.inputTarget === 'name') {
+        const nameInput = document.getElementById('student-name-input');
+        const pos = nameInput ? (nameInput.selectionStart ?? nameInput.value.length) : state.studentName.length;
+        state.confirmedAnchor.name = pos;
+      } else if (state.inputTarget === 'reflection') {
+        const refInput = document.getElementById('reflection-textarea');
+        const pos = refInput ? (refInput.selectionStart ?? refInput.value.length) : state.reflectionText.length;
+        state.confirmedAnchor.reflection = pos;
+      } else {
+        state.confirmedAnchor.essay = state.cursorIndex;
+      }
+      updateKanjiCandidates();
     }
 
     /**
@@ -3714,27 +4733,46 @@
 
     /**
      * 学年別漢字変換バーの候補更新
-     * 1年→g<=1、2年→g<=2、…6年→g<=6 の漢字・熟語とカタカナ候補を表示
+     * ・「確定」ボタン押下後に新しく入力したひらがな部分のみを対象にする
+     * ・「大きい」「大きな」などの送り仮名・活用形に対応
+     * ・小学校学習指導要領の学年別漢字配当表に基づき、選択学年で習う漢字のみを表示
      */
     function updateKanjiCandidates() {
       const listEl = document.getElementById('kanji-candidates-list');
+      const enterLabelEl = document.getElementById('keypad-enter-label');
       if (!listEl) return;
 
       let textBeforeCursor = "";
+      let anchor = 0;
       if (state.inputTarget === 'name') {
         const nameInput = document.getElementById('student-name-input');
-        const pos = nameInput.selectionStart ?? nameInput.value.length;
-        textBeforeCursor = nameInput.value.slice(0, pos);
+        const pos = nameInput ? (nameInput.selectionStart ?? nameInput.value.length) : state.studentName.length;
+        if ((state.confirmedAnchor.name || 0) > pos) {
+          state.confirmedAnchor.name = pos;
+        }
+        anchor = state.confirmedAnchor.name || 0;
+        textBeforeCursor = (nameInput ? nameInput.value : state.studentName).slice(anchor, pos);
       } else if (state.inputTarget === 'reflection') {
         const refInput = document.getElementById('reflection-textarea');
-        const pos = refInput.selectionStart ?? refInput.value.length;
-        textBeforeCursor = refInput.value.slice(0, pos);
+        const pos = refInput ? (refInput.selectionStart ?? refInput.value.length) : state.reflectionText.length;
+        if ((state.confirmedAnchor.reflection || 0) > pos) {
+          state.confirmedAnchor.reflection = pos;
+        }
+        anchor = state.confirmedAnchor.reflection || 0;
+        textBeforeCursor = (refInput ? refInput.value : state.reflectionText).slice(anchor, pos);
       } else {
-        textBeforeCursor = state.essayText.slice(0, state.cursorIndex);
+        if ((state.confirmedAnchor.essay || 0) > state.cursorIndex) {
+          state.confirmedAnchor.essay = state.cursorIndex;
+        }
+        anchor = state.confirmedAnchor.essay || 0;
+        textBeforeCursor = state.essayText.slice(anchor, state.cursorIndex);
       }
 
-      // カーソル直前の連続するひらがな（最大8文字）を抽出
-      const match = textBeforeCursor.match(/([ぁ-んー]{1,8})$/);
+      // 確定位置以降に入力された連続するひらがな（最大10文字）を抽出
+      const match = textBeforeCursor.match(/([ぁ-んー]{1,10})$/);
+      if (enterLabelEl) {
+        enterLabelEl.textContent = match ? '確定' : '改行';
+      }
       if (!match) {
         listEl.innerHTML = `<span class="text-[10px] text-slate-400">${state.grade}年生の かんじへんかん</span>`;
         return;
@@ -3744,11 +4782,11 @@
       const candidates = []; // { yomiLen, word, isKanji }
       const seen = new Set();
 
-      // 長い読みから順にマッチング（例：「いちねんせい」「ひとつ」「いち」など）
+      // 長い読みから順にマッチング（「大きい」「大きな」「考えます」「思った」など）
       for (let len = hiraTail.length; len >= 1; len--) {
         const sub = hiraTail.slice(hiraTail.length - len);
         for (const entry of KANJI_DICT) {
-          if (entry.g <= state.grade && entry.yomi === sub) {
+          if (entry.yomi === sub && isAllowedForGrade(entry.word, state.grade)) {
             const key = `${len}:${entry.word}`;
             if (!seen.has(key)) {
               seen.add(key);
@@ -3758,7 +4796,7 @@
         }
       }
 
-      // カタカナ候補も追加（2文字以上または全体）
+      // カタカナ候補も追加
       const kataWhole = hiraToKata(hiraTail);
       if (kataWhole !== hiraTail && !seen.has(`${hiraTail.length}:${kataWhole}`)) {
         candidates.push({ yomiLen: hiraTail.length, word: kataWhole, isKanji: false });
@@ -3769,8 +4807,8 @@
         return;
       }
 
-      listEl.innerHTML = candidates.slice(0, 8).map(c => `
-        <button type="button" onclick="applyKanjiConversion(${c.yomiLen}, '${c.word.replace(/'/g, "\\'")}')"
+      listEl.innerHTML = candidates.map(c => `
+        <button type="button" onpointerdown="event.preventDefault(); applyKanjiConversion(${c.yomiLen}, '${c.word.replace(/'/g, "\\'")}');"
           class="flex-shrink-0 px-2 py-0.5 rounded-lg font-maru font-bold text-xs border transition-colors cursor-pointer ${c.isKanji ? 'bg-amber-50 hover:bg-amber-100 border-amber-300 text-slate-900' : 'bg-sky-50 hover:bg-sky-100 border-sky-300 text-sky-900'}">
           ${escapeHtml(c.word)}
         </button>
@@ -3788,6 +4826,7 @@
         const nextPos = start + replacement.length;
         nameInput.setSelectionRange(nextPos, nextPos);
         state.studentName = nextVal;
+        state.confirmedAnchor.name = nextPos;
         updateNameDisplays();
         updateKanjiCandidates();
         return;
@@ -3802,6 +4841,7 @@
         const nextPos = start + replacement.length;
         refInput.setSelectionRange(nextPos, nextPos);
         state.reflectionText = nextVal;
+        state.confirmedAnchor.reflection = nextPos;
         updateKanjiCandidates();
         return;
       }
@@ -3809,6 +4849,7 @@
       const start = Math.max(0, state.cursorIndex - yomiLen);
       state.essayText = state.essayText.slice(0, start) + replacement + state.essayText.slice(state.cursorIndex);
       state.cursorIndex = start + replacement.length;
+      state.confirmedAnchor.essay = state.cursorIndex;
       renderGenkouyoushi();
       updateKanjiCandidates();
     }
@@ -4201,33 +5242,6 @@
       renderReflectionCriteria();
     }
 
-    function setThoughtChange(val) {
-      state.thoughtChange = (state.thoughtChange === val) ? "" : val;
-      updateThoughtChangeButtons();
-    }
-
-    function updateThoughtChangeButtons() {
-      const ui = GRADE_UI[state.grade];
-      const btn1 = document.getElementById('tc-btn-1');
-      const btn2 = document.getElementById('tc-btn-2');
-
-      [btn1, btn2].forEach(b => {
-        b.style.backgroundColor = "#f8fafc";
-        b.style.color = "#334155";
-        b.style.borderColor = "#cbd5e1";
-      });
-
-      if (state.thoughtChange === 'deep') {
-        btn1.style.backgroundColor = ui.accent;
-        btn1.style.color = "#ffffff";
-        btn1.style.borderColor = ui.accent;
-      } else if (state.thoughtChange === 'changed') {
-        btn2.style.backgroundColor = ui.accent;
-        btn2.style.color = "#ffffff";
-        btn2.style.borderColor = ui.accent;
-      }
-    }
-
     /**
      * まとめシート用 原稿用紙HTMLの生成（200字/300字/400字に対応）
      */
@@ -4255,10 +5269,6 @@
       const stanceText = state.stance === 'A'
         ? `A：${themeObj.stanceA}`
         : (state.stance === 'B' ? `B：${themeObj.stanceB}` : ui.stanceUnset);
-
-      const changeLabel = state.thoughtChange === 'deep'
-        ? ui.s6Change1
-        : (state.thoughtChange === 'changed' ? ui.s6Change2 : "―");
 
       const displayName = state.studentName.trim() || "（なまえ未入力）";
       const today = new Date();
@@ -4301,10 +5311,6 @@
           <div>
             <span class="font-bold text-slate-500">${ui.stanceCaption}</span>
             <span class="font-maru font-black text-slate-900 ml-1">${stanceText}</span>
-          </div>
-          <div>
-            <span class="font-bold text-slate-500">${ui.s6ChangeLabel}</span>
-            <span class="font-maru font-black ml-1" style="color: ${ui.accent};">${changeLabel}</span>
           </div>
         </div>
 
@@ -4351,9 +5357,6 @@
       const stanceText = state.stance === 'A'
         ? `A：${themeObj.stanceA}`
         : (state.stance === 'B' ? `B：${themeObj.stanceB}` : ui.stanceUnset);
-      const changeLabel = state.thoughtChange === 'deep'
-        ? ui.s6Change1
-        : (state.thoughtChange === 'changed' ? ui.s6Change2 : "―");
       const displayName = state.studentName.trim() || "なまえ未入力";
 
       const totalCells = state.paperSize;
@@ -4470,7 +5473,7 @@
       y = y + gridH + 34;
       ctx.fillStyle = "#0f172a";
       ctx.font = "900 24px 'Zen Maru Gothic', 'Noto Sans JP', sans-serif";
-      ctx.fillText(`🌟 ⑥ はなしあいの ふりかえり（${ui.s6ChangeLabel} ${changeLabel}）`, gridX, y);
+      ctx.fillText(`🌟 ⑥ はなしあいの ふりかえり`, gridX, y);
 
       y += 22;
       const boxW = (gridW - 20) / 2;
